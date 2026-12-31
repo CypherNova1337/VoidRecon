@@ -1,4 +1,4 @@
-"""HTTP security-posture analysis — headers, CORS, and cookies.
+"""HTTP security-posture analysis - headers, CORS, and cookies.
 
 Cheap, high-signal checks that every serious recon pass should make on live web
 assets: which security headers are missing, whether CORS reflects arbitrary
@@ -40,13 +40,13 @@ def evaluate_cors(sent_origin: str, headers: dict) -> tuple[Severity, str] | Non
     creds = str(lowered.get("access-control-allow-credentials", "")).lower() == "true"
     if acao == sent_origin:
         if creds:
-            return Severity.HIGH, ("CORS reflects an arbitrary Origin AND allows credentials — "
+            return Severity.HIGH, ("CORS reflects an arbitrary Origin AND allows credentials - "
                                    "a malicious site can read authenticated responses.")
-        return Severity.MEDIUM, "CORS reflects an arbitrary Origin (no credentials) — review exposure."
+        return Severity.MEDIUM, "CORS reflects an arbitrary Origin (no credentials) - review exposure."
     if acao == "*" and creds:
         return Severity.MEDIUM, "CORS allows '*' with credentials (browsers block this, but it signals misconfig)."
     if acao == "null":
-        return Severity.MEDIUM, "CORS allows the 'null' origin — exploitable from sandboxed iframes/data URIs."
+        return Severity.MEDIUM, "CORS allows the 'null' origin - exploitable from sandboxed iframes/data URIs."
     return None
 
 

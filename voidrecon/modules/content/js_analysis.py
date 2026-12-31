@@ -1,13 +1,13 @@
-"""JavaScript analysis — secrets and hidden endpoints.
+"""JavaScript analysis - secrets and hidden endpoints.
 
 Modern apps ship their attack surface to the browser. Bundled JavaScript is full
-of API base URLs, undocumented routes, feature flags, and — far too often — live
+of API base URLs, undocumented routes, feature flags, and - far too often - live
 credentials. This module collects JS referenced by discovered web assets, then
 mines each file for secret patterns and endpoint strings.
 
 Active and scope-gated: it only fetches JS from in-scope hosts and only when
 ``opsec.allow_active`` is set. Findings from secret patterns are always treated as
-*candidates* to verify by hand — never as confirmed, exploitable credentials.
+*candidates* to verify by hand - never as confirmed, exploitable credentials.
 """
 
 from __future__ import annotations
@@ -89,7 +89,7 @@ class JsAnalysis(Module):
             return
         # Secrets. A confirmed vendor token (AKIA/AIza/ghp_/sk_live/JWT/private key)
         # is a real lead; the generic key="value" match in a minified bundle is not
-        # — bundles are full of high-entropy strings. Only the former is HIGH and
+        # - bundles are full of high-entropy strings. Only the former is HIGH and
         # only the former seeds the Analyst's "secret" attack signal.
         secrets = find_secrets_classified(body)
         if secrets:
@@ -118,17 +118,17 @@ class JsAnalysis(Module):
                     tags={"secret", "js"},
                 )
             elif candidates:
-                # No classified vendor token — record as a low-priority lead, do NOT
+                # No classified vendor token - record as a low-priority lead, do NOT
                 # mark the host as leaking and do NOT tag "secret" (keeps it out of
                 # attack plays). This is the fix for the empty-secret_types HIGH FP.
                 ctx.add_finding(
-                    f"High-entropy string(s) in JavaScript (unclassified — likely not a secret): {url}",
+                    f"High-entropy string(s) in JavaScript (unclassified - likely not a secret): {url}",
                     module=self.name, severity=Severity.INFO, confidence=Confidence.TENTATIVE,
                     asset=host,
                     description=(
                         "Entropy-screened strings matched a generic key=value shape but no known "
                         "credential format. In minified bundles these are almost always hashes, "
-                        "ids, or asset names — triage by hand, don't assume a leak."
+                        "ids, or asset names - triage by hand, don't assume a leak."
                     ),
                     evidence={"url": url, "types": [], "samples": [s for _, s in candidates][:8]},
                     tags={"secret-candidate", "js"},

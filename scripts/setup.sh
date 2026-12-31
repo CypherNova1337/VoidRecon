@@ -1,7 +1,7 @@
 #!/bin/bash
 # VoidRecon development environment setup.
 # Installs the package (editable) with dev + full extras so tests and the linter
-# run cleanly. Idempotent and non-interactive — safe to re-run.
+# run cleanly. Idempotent and non-interactive - safe to re-run.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."

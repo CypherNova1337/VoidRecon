@@ -138,7 +138,7 @@ class Asset:
 
 @dataclass
 class Finding:
-    """Something notable about the surface — an exposure, misconfig, or lead."""
+    """Something notable about the surface - an exposure, misconfig, or lead."""
 
     title: str
     severity: Severity = Severity.INFO

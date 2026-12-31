@@ -54,7 +54,7 @@ def test_vuln_hints_ignores_oauth_and_utm():
     from voidrecon.modules.vuln.vuln_hints import VulnHints
 
     ctx = _ctx()
-    # OAuth return URL + analytics — must NOT become RCE/SSRF/SQLi candidates
+    # OAuth return URL + analytics - must NOT become RCE/SSRF/SQLi candidates
     ctx.store.add_asset(Asset(AssetKind.URL, "https://example.com/oauth2/return?code=abc&state=xyz"))
     ctx.store.add_asset(Asset(AssetKind.URL, "https://example.com/?utm_source=x&utm_medium=y"))
     asyncio.run(VulnHints().run(ctx))
@@ -137,7 +137,7 @@ def test_sqli_boolean_ignores_nondeterministic_endpoint():
             self.status_code = 200
 
     async def fake_get(url, **kw):
-        # identical requests return different lengths — SPA rehydration noise
+        # identical requests return different lengths - SPA rehydration noise
         return _R(1000 + (next(counter) * 613) % 3000)
 
     client.get = fake_get
@@ -195,7 +195,7 @@ def test_finding_on_off_domain_host_is_labeled_third_party():
 
 def test_intentional_offdomain_findings_not_relabeled():
     ctx = _scoped()
-    # a scope-expansion lead is *meant* to name an external host — leave it alone
+    # a scope-expansion lead is *meant* to name an external host - leave it alone
     f = ctx.add_finding("expansion lead", module="correlate", asset="acquired-co.com",
                         tags={"scope-expansion"})
     assert "third-party" not in f.tags
@@ -308,7 +308,7 @@ def test_where_to_test_keeps_off_domain_for_external_leaks(tmp_path):
     ctx = RunContext(cfg, Scope.from_lists(["fivetran.com"]))
     ctx.output_dir = tmp_path / "run"
     ctx.store.add_finding(Finding(
-        "GitHub — leak", severity=Severity.MEDIUM, module="github_dork", asset="fivetran.com",
+        "GitHub - leak", severity=Severity.MEDIUM, module="github_dork", asset="fivetran.com",
         evidence={"url": "https://github.com/x/y/config"}, tags={"github", "leak-candidate"}))
     urls = Reporter(ctx, {})._evidence_urls(ctx.store.findings()[0])
     assert urls == ["https://github.com/x/y/config"]        # external leak keeps its URL

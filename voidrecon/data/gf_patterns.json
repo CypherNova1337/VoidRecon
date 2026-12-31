@@ -1,5 +1,5 @@
 {
-  "_comment": "Vulnerability-hint parameter sets, distilled from CypherNova1337/GF_Patterns (gf). Endpoints whose query parameters match a category are surfaced as testing leads. Hints only — not confirmations.",
+  "_comment": "Vulnerability-hint parameter sets, distilled from CypherNova1337/GF_Patterns (gf). Endpoints whose query parameters match a category are surfaced as testing leads. Hints only, not confirmations.",
   "categories": {
     "sqli": {"severity": "medium", "params": ["id","select","report","role","update","query","user","name","sort","where","search","params","process","row","view","table","from","sel","results","sleep","fetch","order","keyword","column","field","delete","string","number","filter","cat","cid","pid","category","author","email","login","pass","password","reset","session","register","product","order_id","page","type","item"]},
     "xss": {"severity": "medium", "params": ["q","s","search","id","lang","keyword","query","page","keywords","year","view","email","type","name","p","month","image","list_type","url","terms","categoryid","key","login","begindate","enddate","comment","body","message","subject","redirect","return","ref","reply","title","content","data","input","dest","destination","callback"]},

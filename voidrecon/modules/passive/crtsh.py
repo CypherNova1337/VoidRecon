@@ -32,7 +32,7 @@ class CrtSh(Module):
             self.log.info("crt.sh discovered %d subdomain observations", total)
 
     async def _query(self, ctx: RunContext, apex: str) -> int:
-        # crt.sh is the richest keyless source but routinely slow — give it a
+        # crt.sh is the richest keyless source but routinely slow - give it a
         # generous timeout and a second attempt before writing it off, otherwise
         # a transient stall silently costs us the best source.
         outcome = None

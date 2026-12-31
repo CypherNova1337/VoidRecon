@@ -1,4 +1,4 @@
-"""Correlation engine — turn scattered observations into leads.
+"""Correlation engine - turn scattered observations into leads.
 
 Individual data points are cheap; the value is in the joins an attacker makes:
 "these twelve hosts all resolve to one forgotten IP", "this apex has a dangling
@@ -56,7 +56,7 @@ def correlate(ctx: RunContext) -> None:
 
 def _tag_platform_tenants(ctx: RunContext) -> None:
     """Flag hosts that are tenants on a shared platform (wordpress.com, netlify.app,
-    a hosted Discourse, …). They're the platform's boxes, not the target's — kept
+    a hosted Discourse, …). They're the platform's boxes, not the target's - kept
     out of top-target scoring and clearly labelled so scope decisions are easy."""
     from voidrecon.utils.tenants import platform_tenant
 
@@ -109,7 +109,7 @@ def _collapse_wildcard_hosts(ctx: RunContext) -> None:
             f"Wildcard/catch-all DNS: {len(members)} hosts share {fp[0]} with an identical response",
             module="correlate", severity=Severity.INFO, confidence=Confidence.LIKELY,
             asset=keep.value,
-            description=("These hostnames all resolve to one IP and return the same page — a "
+            description=("These hostnames all resolve to one IP and return the same page - a "
                          "wildcard or catch-all, not distinct services. Collapsed to one asset; "
                          "the rest are marked 'wildcard' and kept out of top-target scoring."),
             evidence={"ip": fp[0], "count": len(members),
@@ -124,7 +124,7 @@ def _oauth_flow_intel(ctx: RunContext) -> None:
     The crawler picks up links like ``accounts.google.com/o/oauth2/auth?client_id=…
     &redirect_uri=https://backstage.example.com/…``. That URL is a third party's,
     but it *leaks the target's own* OAuth client_id and the redirect URIs the app
-    trusts — real, in-scope attack surface (redirect/token-theft testing). So we
+    trusts - real, in-scope attack surface (redirect/token-theft testing). So we
     attribute it to the in-scope redirect host, never to the IdP."""
     from urllib.parse import parse_qs, urlsplit
 
@@ -159,11 +159,11 @@ def _oauth_flow_intel(ctx: RunContext) -> None:
             ctx.add_asset(kind, h, source="oauth_intel", confidence=Confidence.LIKELY,
                           via_oauth_client=cid)
         ctx.add_finding(
-            f"OAuth client config leaked: {len(in_scope)} in-scope redirect host(s) — {in_scope[0]}",
+            f"OAuth client config leaked: {len(in_scope)} in-scope redirect host(s) - {in_scope[0]}",
             module="correlate", severity=Severity.LOW, confidence=Confidence.LIKELY,
             asset=in_scope[0],
             description=("A harvested OAuth authorization URL exposes the target's client_id and the "
-                         "redirect URIs it trusts. The in-scope redirect hosts are valid surface — "
+                         "redirect URIs it trusts. The in-scope redirect hosts are valid surface - "
                          "test them for open redirect / OAuth redirect-URI abuse and token theft."),
             evidence={"client_id": cid, "in_scope_redirect_hosts": in_scope,
                       "redirect_uris": sorted(rec["redirect_uris"])[:20],
@@ -175,7 +175,7 @@ def _oauth_flow_intel(ctx: RunContext) -> None:
 def _verify_bucket_ownership(ctx: RunContext) -> None:
     """Provenance check for discovered cloud buckets.
 
-    A bucket whose name matches the org proves nothing — squatters register those.
+    A bucket whose name matches the org proves nothing - squatters register those.
     Real ownership is shown by a *target host pointing at the bucket*: a subdomain
     whose CNAME resolves onto the bucket's storage host. This runs after DNS
     resolution, so CNAMEs are populated. When we find that link we upgrade the
@@ -223,7 +223,7 @@ def _verify_bucket_ownership(ctx: RunContext) -> None:
             description=(
                 f"The target host {host} CNAMEs onto this {provider} bucket, confirming the "
                 "org owns it (not a name-squatter). "
-                + ("It is also publicly listable — review for exposed data, in scope."
+                + ("It is also publicly listable - review for exposed data, in scope."
                    if public else "Access is restricted; note it as owned infrastructure.")
             ),
             evidence={"url": b.value, "bucket": name, "provider": provider,
@@ -246,7 +246,7 @@ def _cluster_by_ip(ctx: RunContext) -> None:
                 asset=ip,
                 description=(
                     "Many hostnames collapse to a single origin. Shared hosting or a "
-                    "reverse proxy — probe for virtual-host routing and host-header "
+                    "reverse proxy - probe for virtual-host routing and host-header "
                     "based access to sibling apps."
                 ),
                 evidence={"ip": ip, "hosts": sorted(hosts)[:50], "count": len(hosts)},
@@ -257,14 +257,14 @@ def _cluster_by_ip(ctx: RunContext) -> None:
 def _flag_takeover_candidates(ctx: RunContext) -> None:
     """Flag CNAME-to-provider hosts as takeover *candidates* only.
 
-    A CNAME to a SaaS/cloud provider is not a takeover — most point at live,
+    A CNAME to a SaaS/cloud provider is not a takeover - most point at live,
     claimed resources. Only ``takeover_verify`` (which matches the provider's
     "unclaimed resource" fingerprint over HTTP) may promote a candidate to a
     confirmed ``takeover``. Here we distinguish two verdicts so the report never
     calls a live host "claimable":
 
-    * **dangling** — the name does not resolve (record absent): a real lead.
-    * **live** — it resolves to provider infra: probably claimed; verify only.
+    * **dangling** - the name does not resolve (record absent): a real lead.
+    * **live** - it resolves to provider infra: probably claimed; verify only.
     """
     for asset in ctx.store.assets(kind=AssetKind.SUBDOMAIN):
         if asset.attrs.get("takeover_confirmed"):
@@ -278,12 +278,12 @@ def _flag_takeover_candidates(ctx: RunContext) -> None:
                 asset.attrs["takeover_lead"] = provider   # NOT takeover_confirmed
                 if resolves:
                     ctx.add_finding(
-                        f"CNAME to {provider} (live — verify claim status, not obviously dangling): {asset.value}",
+                        f"CNAME to {provider} (live - verify claim status, not obviously dangling): {asset.value}",
                         module="correlate", severity=Severity.INFO, confidence=Confidence.TENTATIVE,
                         asset=asset.value,
                         description=(
                             f"{asset.value} CNAMEs to {provider} ({cname}) and resolves to live "
-                            "infrastructure — the resource is most likely claimed. This is a lead to "
+                            "infrastructure - the resource is most likely claimed. This is a lead to "
                             "verify, not a takeover; check the provider's claim status before reporting."
                         ),
                         evidence={"cname": cname, "provider": provider, "resolves": True,
@@ -297,7 +297,7 @@ def _flag_takeover_candidates(ctx: RunContext) -> None:
                         asset=asset.value,
                         description=(
                             f"{asset.value} CNAMEs to {provider} ({cname}) but the name does not resolve "
-                            "(record absent) — a classic dangling-record takeover candidate. Confirm the "
+                            "(record absent) - a classic dangling-record takeover candidate. Confirm the "
                             "backing resource is unclaimed (takeover_verify checks the provider fingerprint) "
                             "before reporting; do not register third-party resources without authorization."
                         ),
@@ -328,7 +328,7 @@ def _dense_netblocks(ctx: RunContext) -> None:
                 module="correlate",
                 severity=Severity.INFO,
                 asset=cidr,
-                description="An org-owned range with live assets — expand active scanning here (in scope only).",
+                description="An org-owned range with live assets - expand active scanning here (in scope only).",
                 evidence={"cidr": cidr, "ips": inside[:50]},
                 tags={"netblock"},
             )
@@ -377,7 +377,7 @@ def _cluster_by_tracker(ctx: RunContext) -> None:
                 module="correlate",
                 severity=Severity.INFO,
                 description=(
-                    "Multiple hosts embed the same tracking identifier — strong evidence they "
+                    "Multiple hosts embed the same tracking identifier - strong evidence they "
                     "belong to the same organisation. Use this to confirm ownership of hosts "
                     "whose names don't obviously relate, and as a lead for scope expansion."
                 ),
@@ -395,7 +395,7 @@ def _out_of_scope_leads(ctx: RunContext) -> None:
             module="correlate",
             severity=Severity.INFO,
             description=(
-                "Assets tied to the target but outside the declared scope — acquisitions, "
+                "Assets tied to the target but outside the declared scope - acquisitions, "
                 "third parties, or sibling brands. Not probed by VoidRecon. Consider "
                 "requesting scope expansion from the program before touching them."
             ),

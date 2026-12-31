@@ -1,8 +1,8 @@
 """JavaScript source-map extraction.
 
 When a site ships ``.map`` files (or references them via ``sourceMappingURL``),
-the original, un-minified source — file tree, internal module paths, comments,
-and sometimes secrets — is recoverable. This module locates source maps for
+the original, un-minified source - file tree, internal module paths, comments,
+and sometimes secrets - is recoverable. This module locates source maps for
 discovered JavaScript, parses the ``sources``/``sourcesContent`` fields, and
 surfaces the disclosed paths and any secrets. Uses the ``sourcemapper`` binary
 when installed. Active and scope-gated.
@@ -81,7 +81,7 @@ class SourceMaps(Module):
             if clean and not clean.startswith(("node_modules", "..")):
                 ctx.add_asset(AssetKind.ENDPOINT, f"{urlparse(map_url).scheme}://{host}/{clean.lstrip('/')}",
                               source=self.name, confidence=Confidence.TENTATIVE, from_sourcemap=map_url)
-        # Mine the recovered source for secrets — only a classified vendor token
+        # Mine the recovered source for secrets - only a classified vendor token
         # elevates the (real, confirmed) source-map exposure to HIGH.
         confirmed = []
         for blob in contents:

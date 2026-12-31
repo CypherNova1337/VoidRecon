@@ -1,6 +1,6 @@
 """WAF / CDN detection.
 
-Knowing a host sits behind a WAF or CDN shapes everything downstream — it changes
+Knowing a host sits behind a WAF or CDN shapes everything downstream - it changes
 how you probe, what evasions are pointless, and where the real origin might be
 hiding. This module fingerprints common WAF/CDN vendors from response headers and
 cookies (a single benign request per host) and tags the asset accordingly. Active

@@ -1,10 +1,10 @@
-"""RunContext — the shared state handed to every module.
+"""RunContext - the shared state handed to every module.
 
 A single :class:`RunContext` is created per engagement. It carries the config,
 the scope engine, the datastore, a shared HTTP client, the external-tool
 registry, and helpers to emit assets/findings with automatic scope tagging.
 Modules never construct their own HTTP client or touch the store directly for
-scope decisions — they go through the context so policy is enforced in one place.
+scope decisions - they go through the context so policy is enforced in one place.
 """
 
 from __future__ import annotations
@@ -97,7 +97,7 @@ class RunContext:
         return self.config.get(f"sources.{name}")
 
     def is_target_host(self, host: str) -> bool:
-        """True if a host belongs to the engagement — positively in scope, or a
+        """True if a host belongs to the engagement - positively in scope, or a
         subdomain of a seed apex. Off-domain hosts the crawler wandered onto via a
         redirect/link (e.g. ``accounts.google.com`` from an OAuth chain) are NOT
         target hosts, and findings must never attribute them to the target."""

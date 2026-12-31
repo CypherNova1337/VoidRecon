@@ -1,7 +1,7 @@
 """The pipeline: load modules, run them phase-by-phase, then score and report.
 
 The pipeline is intentionally resilient. A single module raising an exception
-never aborts the run — the error is logged, recorded as an ``info`` finding, and
+never aborts the run - the error is logged, recorded as an ``info`` finding, and
 the engagement continues. This mirrors how a real operator works: one dead data
 source doesn't stop the mapping.
 """
@@ -79,7 +79,7 @@ class Pipeline:
                 # Resumed run: this module already ran in the checkpointed session.
                 if self.monitor is not None:
                     self.monitor.end_module(mod.name, "skipped", 0.0, 0)
-                log.info("  %s already completed (resumed) — skipping", mod.name)
+                log.info("  %s already completed (resumed) - skipping", mod.name)
                 continue
             await self._run_one(mod)
             if self.monitor is not None:
@@ -108,7 +108,7 @@ class Pipeline:
         setattr(self.ctx.store, "completed_modules", set(self.completed))
         budget = self._module_budget(mod)
         try:
-            log.info("running [bold]%s[/] — %s", mod.name, mod.description or "")
+            log.info("running [bold]%s[/] - %s", mod.name, mod.description or "")
             # Every module runs under a wall-clock budget so a single stalled or
             # runaway module (e.g. a huge Host-header cross-product) can never hang
             # the whole engagement. Partial results already emitted are kept.
@@ -118,7 +118,7 @@ class Pipeline:
                 await mod.run(self.ctx)
         except (asyncio.TimeoutError, TimeoutError):
             status = "timeout"
-            log.warning("module %s exceeded its %ss time budget — moving on "
+            log.warning("module %s exceeded its %ss time budget - moving on "
                         "(raise modules.%s.timeout or opsec.module_timeout to allow longer)",
                         mod.name, int(budget), mod.name)
             self.ctx.add_finding(

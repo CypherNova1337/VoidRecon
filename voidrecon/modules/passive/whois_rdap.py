@@ -3,7 +3,7 @@
 RDAP is the modern, structured successor to legacy WHOIS (which is being retired),
 so VoidRecon queries it for each seed apex: registrar, registrant organisation
 (when not redacted), creation/expiry dates, status flags, and authoritative
-nameservers. This is core attribution — it confirms ownership and surfaces the
+nameservers. This is core attribution - it confirms ownership and surfaces the
 mail/DNS infrastructure an attacker maps early. Keyless and fully passive via the
 rdap.org bootstrap.
 """

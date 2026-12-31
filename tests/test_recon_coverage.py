@@ -1,6 +1,6 @@
 """Recon visibility: status-aware fetching + per-source health reporting.
 
-These guard the fix for the 'sections silently come back zero' problem — a
+These guard the fix for the 'sections silently come back zero' problem - a
 rate-limit / block / timeout must be distinguishable from a genuinely empty
 result, both in the datastore and in the rendered report.
 """
@@ -67,7 +67,7 @@ async def test_fetch_classifies_statuses():
 
 @pytest.mark.asyncio
 async def test_fetch_retries_then_recovers_on_429():
-    # first a 429, then a good page — the retry must win, not give up
+    # first a 429, then a good page - the retry must win, not give up
     c = _client_returning(_Resp(429, headers={"Retry-After": "0"}),
                           _Resp(200, payload=["ok.example.com"]))
     o = await c.fetch("https://x", retry_on_429=2)

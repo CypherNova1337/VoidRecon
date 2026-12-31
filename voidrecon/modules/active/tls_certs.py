@@ -1,7 +1,7 @@
 """Live TLS certificate harvesting.
 
 Certificate transparency is passive and lags; pulling the certificate straight
-off a live host reveals the Subject Alternative Names it serves *right now* —
+off a live host reveals the Subject Alternative Names it serves *right now* - 
 often internal or sibling hostnames that never hit a public CT log. For each
 in-scope, resolving host this module completes a TLS handshake, reads the leaf
 certificate, and extracts its SANs, issuer, and validity window.
@@ -41,7 +41,7 @@ class TlsCerts(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not _HAS_CRYPTO:
-            self.log.info("cryptography not installed — skipping (pip install cryptography)")
+            self.log.info("cryptography not installed - skipping (pip install cryptography)")
             return
         targets = [
             a for a in ctx.store.assets(kind=AssetKind.SUBDOMAIN) + ctx.store.assets(kind=AssetKind.DOMAIN)

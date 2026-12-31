@@ -79,7 +79,7 @@ class Module:
         * a module named in ``modules.disabled`` never runs;
         * an ``active`` module runs only when active mode is on;
         * an *opt-in* module (``enabled_by_default = False``) runs only when it is
-          explicitly enabled — listed in ``modules.enabled``, selected via
+          explicitly enabled - listed in ``modules.enabled``, selected via
           ``--only`` (which the CLI folds into ``modules.enabled``), or when
           ``modules.enabled`` contains ``"*"`` (aggressive mode enables everything).
 

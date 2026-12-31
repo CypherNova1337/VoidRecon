@@ -24,7 +24,7 @@ def test_report_deduplicates_where_to_test_and_refs(tmp_path):
     ctx.output_dir = tmp_path / "run"
     url = "https://github.com/x/y/blob/abc/config"
     ctx.store.add_finding(Finding(
-        "GitHub — matched", severity=Severity.MEDIUM, module="github_dork", asset="example.com",
+        "GitHub - matched", severity=Severity.MEDIUM, module="github_dork", asset="example.com",
         evidence={"url": url, "urls": [url]}, references=[url], tags={"github"},
     ))
     reporter = Reporter(ctx, summary={"elapsed": 1.0})
@@ -79,7 +79,7 @@ def test_report_short_title_in_findings(tmp_path):
     cfg = Config.load(overrides={"general": {"output_dir": str(tmp_path)}})
     ctx = RunContext(cfg, Scope.from_lists(["example.com"]))
     ctx.output_dir = tmp_path / "run"
-    ctx.store.add_finding(Finding("SQL injection candidate in 'q' — https://a.example.com/s?q=…",
+    ctx.store.add_finding(Finding("SQL injection candidate in 'q' - https://a.example.com/s?q=…",
                                   severity=Severity.HIGH, module="sqli_probe", asset="a.example.com"))
     md = Reporter(ctx, {}).render_markdown()
     assert "SQL injection candidate in 'q'" in md

@@ -1,12 +1,12 @@
-"""HTTP parameter discovery — reflected and accepted parameters.
+"""HTTP parameter discovery - reflected and accepted parameters.
 
 Hidden parameters are where IDORs, debug modes, mass-assignment, and reflected
 injection live. This module finds them two ways, per in-scope endpoint:
 
-* **Reflected parameters** — inject a unique marker per candidate name and see
+* **Reflected parameters** - inject a unique marker per candidate name and see
   which markers echo back in the response. Reflected inputs are prime XSS /
   injection leads.
-* **Accepted parameters** (Arjun-style) — batch candidates with random values and
+* **Accepted parameters** (Arjun-style) - batch candidates with random values and
   watch for a response that *reacts* (length/status change) versus a baseline,
   then binary-search the batch to isolate the responsible name.
 
@@ -133,11 +133,11 @@ class ParamDiscovery(Module):
                 ctx.add_asset(AssetKind.ENDPOINT, f"{url}?{p}=", source=self.name,
                               confidence=Confidence.CONFIRMED, has_params=True, reflected=True)
             ctx.add_finding(
-                f"Reflected parameter(s) — {short_url(url)}: {', '.join(reflected[:12])}"
+                f"Reflected parameter(s) - {short_url(url)}: {', '.join(reflected[:12])}"
                 + (" …" if len(reflected) > 12 else ""),
                 module=self.name, severity=Severity.MEDIUM, confidence=Confidence.CONFIRMED,
                 asset=url,
-                description=("These parameters reflect attacker-controlled input into the response — "
+                description=("These parameters reflect attacker-controlled input into the response - "
                              "prime candidates for XSS and other injection. Verify the reflection context."),
                 evidence={"url": url, "reflected": reflected[:50], "baseline_length": base_len},
                 tags={"parameter", "reflection", "xss-candidate"},

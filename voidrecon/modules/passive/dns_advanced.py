@@ -1,9 +1,9 @@
-"""Advanced DNS reconnaissance — zone transfer and SPF-chain mining.
+"""Advanced DNS reconnaissance - zone transfer and SPF-chain mining.
 
 Two long-standing techniques:
 
 * **Zone transfer (AXFR):** ask each authoritative nameserver for the entire
-  zone. It's almost always refused — but when a misconfigured server allows it,
+  zone. It's almost always refused - but when a misconfigured server allows it,
   the attacker gets every record at once. VoidRecon tries it and, on success,
   ingests the lot.
 * **SPF / include chains:** an SPF record enumerates the hosts and third parties
@@ -57,7 +57,7 @@ class DnsAdvanced(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not _HAS_DNS:
-            self.log.warning("dnspython not installed — skipping advanced DNS")
+            self.log.warning("dnspython not installed - skipping advanced DNS")
             return
         from voidrecon.utils.resolvers import apply_resolvers
 
@@ -96,7 +96,7 @@ class DnsAdvanced(Module):
                 f"Zone transfer (AXFR) allowed by {ns} for {apex}",
                 module=self.name, severity=Severity.HIGH, confidence=Confidence.CONFIRMED, asset=apex,
                 description=("The nameserver permitted a full zone transfer, disclosing every DNS "
-                             "record for the domain — a serious information-disclosure misconfiguration."),
+                             "record for the domain - a serious information-disclosure misconfiguration."),
                 evidence={"nameserver": ns, "records": len(hosts)},
                 tags={"axfr", "dns", "exposure"},
             )

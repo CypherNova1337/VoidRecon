@@ -37,7 +37,7 @@ class SpaCrawl(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not HAS_PLAYWRIGHT:
-            self.log.info("Playwright not installed — skipping SPA crawl (pip install playwright)")
+            self.log.info("Playwright not installed - skipping SPA crawl (pip install playwright)")
             return
         origins = self._origins(ctx)
         if not origins:

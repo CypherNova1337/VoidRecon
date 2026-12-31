@@ -89,7 +89,7 @@ class CmsEnum(Module):
         if xr is not None and xr.status_code in (200, 405):
             ctx.add_finding(f"WordPress xmlrpc.php enabled on {host}", module=self.name,
                             severity=Severity.LOW, asset=host,
-                            description="xmlrpc.php is reachable — enables pingback abuse and credential brute-force amplification.",
+                            description="xmlrpc.php is reachable - enables pingback abuse and credential brute-force amplification.",
                             evidence={"url": urljoin(url, '/xmlrpc.php')}, tags={"cms", "wordpress", "xmlrpc"})
 
     async def _drupal(self, ctx: RunContext, host: str, url: str) -> None:
@@ -97,7 +97,7 @@ class CmsEnum(Module):
         if txt:
             m = _DRUPAL_VER_RE.search(txt)
             ver = m.group(1) if m else "unknown"
-            ctx.add_finding(f"Drupal {ver} — CHANGELOG.txt exposed on {host}", module=self.name,
+            ctx.add_finding(f"Drupal {ver} - CHANGELOG.txt exposed on {host}", module=self.name,
                             severity=Severity.LOW, confidence=Confidence.CONFIRMED, asset=host,
                             description="Drupal CHANGELOG.txt is readable, disclosing the exact core version.",
                             evidence={"version": ver, "url": urljoin(url, '/CHANGELOG.txt')},

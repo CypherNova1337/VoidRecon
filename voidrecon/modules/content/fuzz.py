@@ -1,4 +1,4 @@
-"""Content discovery — directory / file fuzzing.
+"""Content discovery - directory / file fuzzing.
 
 Brute-forces a high-signal path list against each in-scope web origin to find the
 things operators leave exposed: ``.git`` and ``.env`` files, backups, admin
@@ -25,7 +25,7 @@ except Exception:  # pragma: no cover
     _res_files = None
 
 _INTERESTING = {200, 201, 204, 301, 302, 307, 308, 401, 403, 405, 500}
-# Paths that are notable regardless of how common — real leaks.
+# Paths that are notable regardless of how common - real leaks.
 _SENSITIVE = (".git/", ".env", ".aws/", "id_rsa", "wp-config", "backup", ".sql",
               "actuator", "phpinfo", ".htpasswd", "credentials", "secrets", ".ssh/")
 
@@ -138,7 +138,7 @@ class Fuzz(Module):
     def _flag_sensitive(self, ctx, origin, url, status, length, ctype):
         """A sensitive path is only *exposed* when it actually serves its content.
 
-        A 401/403 means it exists but is access-controlled — that's the control
+        A 401/403 means it exists but is access-controlled - that's the control
         working, not a leak. A redirect is a gate, not an exposure. And a 200 that
         returns HTML on a path like ``.env`` is almost always a SPA catch-all, not
         the real file. Only a 200 with non-HTML content is treated as exposure."""
@@ -148,7 +148,7 @@ class Fuzz(Module):
                 f"Sensitive path exposed: {url} ({status})",
                 module=self.name, severity=Severity.HIGH, confidence=Confidence.CONFIRMED,
                 asset=origin,
-                description="A high-value path (config/secret/backup/admin) served content — "
+                description="A high-value path (config/secret/backup/admin) served content - "
                             "review immediately and confirm what it exposes.",
                 evidence={"url": url, "status": status, "length": length, "content_type": ctype},
                 tags={"content-discovery", "exposure"},
@@ -158,7 +158,7 @@ class Fuzz(Module):
                 f"Sensitive path present but access-controlled: {url} ({status})",
                 module=self.name, severity=Severity.INFO, confidence=Confidence.CONFIRMED,
                 asset=origin,
-                description="A high-value path exists but is gated (401/403). Not an exposure — "
+                description="A high-value path exists but is gated (401/403). Not an exposure - "
                             "the access control is working. Noted as recon signal only.",
                 evidence={"url": url, "status": status},
                 tags={"content-discovery", "access-controlled"},
@@ -174,4 +174,4 @@ class Fuzz(Module):
                 evidence={"url": url, "status": status, "content_type": ctype},
                 tags={"content-discovery"},
             )
-        # redirects / 405 / 500 on a sensitive path are not exposures — not flagged.
+        # redirects / 405 / 500 on a sensitive path are not exposures - not flagged.

@@ -4,7 +4,7 @@ Known data breaches affecting a target's domain are direct leads: they suggest
 credential-stuffing exposure and hint at which third-party services employees
 use. This module queries Have I Been Pwned's public breaches-by-domain endpoint
 (no key required) for each seed apex and records any breaches it finds. Fully
-passive — it asks a third-party dataset about the domain, never the target.
+passive - it asks a third-party dataset about the domain, never the target.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ class Breaches(Module):
             asset=apex,
             description=(
                 "Public breach records mention this domain. Employee/customer credentials "
-                "may be circulating — a credential-stuffing and password-reuse risk. Review "
+                "may be circulating - a credential-stuffing and password-reuse risk. Review "
                 "the named breaches and consider enforced resets / MFA where in scope."
             ),
             evidence={

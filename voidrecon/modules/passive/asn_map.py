@@ -1,7 +1,7 @@
 """Organisation footprint mapping via ASN / netblock discovery.
 
 Classic checklists start (and stop) at the given domain. A real intruder starts
-by asking *what does this organisation own?* — which autonomous systems, which IP
+by asking *what does this organisation own?* - which autonomous systems, which IP
 ranges, which sibling brands. This module answers that from keyless public
 sources (RIPEstat), turning a seed apex into ASNs and CIDR ranges that later
 phases can expand into.
@@ -104,7 +104,7 @@ class AsnMap(Module):
         if asn in _SHARED_ASNS:
             if asn_asset:
                 asn_asset.tags.add("shared-infra")
-            self.log.info("%s (%s) is shared infrastructure — not expanding its prefixes", asn, holder)
+            self.log.info("%s (%s) is shared infrastructure - not expanding its prefixes", asn, holder)
             return
 
         max_prefixes = int(ctx.config.get("modules.asn_map.max_prefixes", 512))
@@ -134,7 +134,7 @@ class AsnMap(Module):
                 asset=asn,
                 description=(
                     "Autonomous system linked to the target. The announced prefixes are "
-                    "candidate attack surface — enumerate hosts within any range that is "
+                    "candidate attack surface - enumerate hosts within any range that is "
                     "in scope. Verify ownership before treating an ASN as the target's."
                 ),
                 evidence={"asn": asn, "holder": holder, "prefix_count": count},

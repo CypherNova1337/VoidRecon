@@ -1,7 +1,7 @@
-"""Intelligence phase — score, correlate, and (optionally) reason.
+"""Intelligence phase - score, correlate, and (optionally) reason.
 
 Runs after all data collection. It scores every asset, derives correlation
-findings, and — when a model is configured — asks an LLM to reason over the
+findings, and - when a model is configured - asks an LLM to reason over the
 highest-priority surface. The LLM output is stashed on the context for the
 reporter; nothing here contacts the target.
 """
@@ -63,7 +63,7 @@ class Intelligence(Module):
                 self.log.info("LLM analysis attached to report")
             else:
                 setattr(ctx.store, "llm_status", "enabled but returned nothing "
-                        f"({llm.provider}/{llm.model}) — see logs; the keyless Analyst still ran")
+                        f"({llm.provider}/{llm.model}) - see logs; the keyless Analyst still ran")
                 self.log.warning("LLM enabled but produced no analysis")
         else:
             reason = llm.disabled_reason()

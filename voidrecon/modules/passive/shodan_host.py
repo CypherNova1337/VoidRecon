@@ -2,7 +2,7 @@
 
 Shodan has already scanned most of the internet, so for every IP VoidRecon
 discovers it can pull open ports, service banners, product/version data,
-hostnames, and known-CVE tags — without sending a single packet to the target.
+hostnames, and known-CVE tags - without sending a single packet to the target.
 This turns a bare IP into a rich profile and often reveals services and
 vulnerabilities before any active scanning. Passive; requires a Shodan API key.
 """
@@ -22,13 +22,13 @@ class ShodanHost(Module):
     name = "shodan_host"
     phase = Phase.PASSIVE
     active = False
-    description = "Enrich discovered IPs with Shodan (ports, banners, CVEs) — no packets to target"
+    description = "Enrich discovered IPs with Shodan (ports, banners, CVEs) - no packets to target"
     depends_on = ("dns_resolve",)
 
     async def run(self, ctx: RunContext) -> None:
         key = ctx.source_key("shodan_api_key")
         if not key:
-            self.log.info("no Shodan key — skipping (set VOIDRECON_SOURCES_SHODAN_API_KEY)")
+            self.log.info("no Shodan key - skipping (set VOIDRECON_SOURCES_SHODAN_API_KEY)")
             return
         ips = [a for a in ctx.store.assets(kind=AssetKind.IP)
                if ctx.scope.classify_ip(a.value).value != "out_of_scope"]

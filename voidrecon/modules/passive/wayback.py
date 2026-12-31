@@ -1,7 +1,7 @@
 """Historical URL harvesting from web archives.
 
 The Wayback Machine remembers URLs, parameters, and endpoints that were removed,
-renamed, or never meant to stay public — old admin panels, deprecated API
+renamed, or never meant to stay public - old admin panels, deprecated API
 versions, parameterised endpoints ripe for testing. This module pulls the CDX
 index for each seed and extracts hosts, URLs, and parameterised endpoints, all
 without sending a single request to the target.
@@ -39,7 +39,7 @@ class Wayback(Module):
 
     def _prior_endpoints(self, ctx: RunContext) -> set[str]:
         """Endpoint values recorded in this target's most recent previous run, for
-        delta mode — so a repeat scan surfaces what's *new* instead of the same
+        delta mode - so a repeat scan surfaces what's *new* instead of the same
         thousands of URLs every time."""
         from voidrecon.core import history
         from voidrecon.utils.text import slugify
@@ -60,7 +60,7 @@ class Wayback(Module):
         return out
 
     async def _cdx(self, ctx: RunContext, apex: str) -> set[str]:
-        # The archive CDX index is large and slow — give it room, and record
+        # The archive CDX index is large and slow - give it room, and record
         # whether we actually reached it so an empty result is explainable.
         o = await ctx.http.fetch(
             "https://web.archive.org/cdx/search/cdx",
@@ -112,16 +112,16 @@ class Wayback(Module):
             kind = AssetKind.DOMAIN if host == apex else AssetKind.SUBDOMAIN
             ctx.add_asset(kind, host, source=self.name, confidence=Confidence.TENTATIVE)
 
-        # Delta mode: if we have a prior run, surface what's NEW as its own lead —
+        # Delta mode: if we have a prior run, surface what's NEW as its own lead - 
         # fresh archive endpoints are the ones worth testing first on a repeat scan.
         if prior and new_endpoints:
             self.log.info("archives: %d endpoint(s) NEW since last run for %s", len(new_endpoints), apex)
             ctx.add_finding(
-                f"{len(new_endpoints)} new archived endpoint(s) since last run — {apex}",
+                f"{len(new_endpoints)} new archived endpoint(s) since last run - {apex}",
                 module=self.name, severity=Severity.LOW, confidence=Confidence.TENTATIVE,
                 asset=apex,
                 description=("These parameterised/sensitive endpoints appear in the web archives "
-                             "but were not seen in the previous run — new surface to test first."),
+                             "but were not seen in the previous run - new surface to test first."),
                 evidence={"count": len(new_endpoints), "sample": new_endpoints[:25]},
                 tags={"delta", "new-endpoints"},
             )

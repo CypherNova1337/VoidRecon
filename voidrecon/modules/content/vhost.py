@@ -1,11 +1,11 @@
 """Virtual-host discovery.
 
-One IP often serves many sites, and not all of them resolve publicly — internal
+One IP often serves many sites, and not all of them resolve publicly - internal
 apps, staging copies, and admin panels frequently hide behind a Host header on an
 otherwise ordinary web server. This module baselines each in-scope web IP with a
 bogus Host, then replays candidate hostnames (the subdomains already discovered,
 plus the brute wordlist in aggressive mode) and flags any whose response diverges
-from the baseline — a virtual host bound to that IP.
+from the baseline - a virtual host bound to that IP.
 
 Active and scope-gated; opt-in.
 """
@@ -103,7 +103,7 @@ class Vhost(Module):
                         f"Virtual host {host} served by {ip}",
                         module=self.name, severity=Severity.INFO, confidence=Confidence.LIKELY,
                         asset=host,
-                        description=("This IP serves a distinct response for the Host header — a virtual "
+                        description=("This IP serves a distinct response for the Host header - a virtual "
                                      "host that may not resolve publicly (internal/staging surface)."),
                         evidence={"ip": ip, "host": host, "status": sig[0]},
                         tags={"vhost"},

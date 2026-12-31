@@ -1,7 +1,7 @@
 """Origin-IP discovery behind a WAF/CDN.
 
 A CDN only protects the origin if the origin's real IP stays secret. Operators
-routinely find it anyway — in historical DNS, in sibling records, or by simply
+routinely find it anyway - in historical DNS, in sibling records, or by simply
 asking every discovered IP "are you serving this site?" via a spoofed Host
 header. This module takes each WAF-fronted, in-scope host and tests the IPs
 VoidRecon already discovered: a direct request to the IP carrying the target's
@@ -42,7 +42,7 @@ class OriginIp(Module):
         if not fronted:
             self.log.info("no WAF-fronted hosts with a baseline to test")
             return
-        # Test the highest-value fronted hosts first, and cap how many — origins
+        # Test the highest-value fronted hosts first, and cap how many - origins
         # are shared infrastructure, so probing every one of hundreds of hosts
         # against every IP is a days-long cross-product for no extra signal.
         fronted.sort(key=lambda a: a.score, reverse=True)
@@ -64,7 +64,7 @@ class OriginIp(Module):
         probes = len(fronted) * len(candidates)
         self.log.info("testing up to %d candidate IPs against %d fronted host(s) (%d probes max)",
                       len(candidates), len(fronted), probes)
-        # Origin checks don't need the full request timeout — a dead/firewalled IP
+        # Origin checks don't need the full request timeout - a dead/firewalled IP
         # should fail fast, not burn 20s each. That single change is the difference
         # between minutes and days on a large IP set.
         probe_timeout = float(ctx.config.get("modules.origin_ip.probe_timeout", 6.0))
@@ -102,7 +102,7 @@ class OriginIp(Module):
             if resp.status_code >= 500:
                 continue
             # Critical: if the response still carries the CDN's own signature, this
-            # IP is just another CDN edge, not the origin — a request to any CDN IP
+            # IP is just another CDN edge, not the origin - a request to any CDN IP
             # with the target Host is served by the CDN. Skip those.
             cookies = resp.headers.get_list("set-cookie") if hasattr(resp.headers, "get_list") else []
             if fronting & set(detect_waf(dict(resp.headers), cookies)):

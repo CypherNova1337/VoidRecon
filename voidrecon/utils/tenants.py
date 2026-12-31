@@ -1,7 +1,7 @@
 """Third-party platform tenancy.
 
-A host that resolves onto a shared SaaS/hosting platform — a ``*.wordpress.com``
-blog, a ``*.netlify.app`` site, a ``*.github.io`` page, a hosted Discourse forum —
+A host that resolves onto a shared SaaS/hosting platform - a ``*.wordpress.com``
+blog, a ``*.netlify.app`` site, a ``*.github.io`` page, a hosted Discourse forum - 
 is a *customer of that platform*, not the target's own infrastructure. Even when
 it sits under the target's apex (a CNAME to the platform), the platform owns the
 box, the patching, and most of the surface. Flagging it as a top target wastes an
@@ -61,6 +61,6 @@ def _match_suffix(host: str) -> str | None:
 
 def platform_tenant(host: str, cname: str | None = None) -> str | None:
     """Return the platform name if ``host`` (or its CNAME) is a tenant on a shared
-    hosting platform, else None. A CNAME onto the platform is the strong signal —
+    hosting platform, else None. A CNAME onto the platform is the strong signal - 
     it's how a vanity subdomain (blog.example.com) points at wordpress.com."""
     return _match_suffix(cname) or _match_suffix(host)

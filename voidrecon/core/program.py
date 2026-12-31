@@ -7,7 +7,7 @@ of whatever the URL returns (a HackerOne-style ``structured_scopes`` JSON, a
 generic ``{"include": [...], "exclude": [...]}`` document, or a plain list of
 hosts). When it can't extract scope it says so and points you at ``--scope-file``.
 
-Nothing here probes the target — it only reads the program's own scope
+Nothing here probes the target - it only reads the program's own scope
 definition, and it never widens scope silently: results are reported so the
 operator sees exactly what was imported.
 
@@ -145,7 +145,7 @@ async def _generic(client: httpx.AsyncClient, url: str, platform: str, handle: s
         scope.note = "parsed plain host list from URL"
         return scope
 
-    scope.note = ("could not extract structured scope automatically — "
+    scope.note = ("could not extract structured scope automatically - "
                   "use --scope-file with the program's in/out-of-scope entries")
     return scope
 

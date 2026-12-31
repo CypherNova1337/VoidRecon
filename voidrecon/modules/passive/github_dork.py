@@ -8,7 +8,7 @@ so an operator can review them for secrets and internal surface.
 
 Requires a GitHub token (``VOIDRECON_SOURCES_GITHUB_TOKEN`` or
 ``sources.github_token``); without one the code-search API is unavailable and the
-module skips cleanly. VoidRecon only reads public search results — it never
+module skips cleanly. VoidRecon only reads public search results - it never
 clones or stores repository contents automatically.
 """
 
@@ -46,7 +46,7 @@ class GithubDork(Module):
     async def run(self, ctx: RunContext) -> None:
         token = ctx.source_key("github_token")
         if not token:
-            self.log.info("no github token configured — skipping (set VOIDRECON_SOURCES_GITHUB_TOKEN)")
+            self.log.info("no github token configured - skipping (set VOIDRECON_SOURCES_GITHUB_TOKEN)")
             return
         headers = {
             "Authorization": f"Bearer {token}",
@@ -93,25 +93,25 @@ class GithubDork(Module):
             if not secret_dorks:
                 continue
             # What was actually found: only structurally-confirmed vendor tokens
-            # count as "live secrets" — a generic high-entropy match in a fragment
+            # count as "live secrets" - a generic high-entropy match in a fragment
             # is not enough to call HIGH.
             real_secrets = []
             for frag in rec["fragments"]:
                 real_secrets.extend(label for label, _, hi in find_secrets_classified(frag) if hi)
             real_secrets = sorted(set(real_secrets))
-            # Ownership: only the repo *owner* matching the org counts — a community
+            # Ownership: only the repo *owner* matching the org counts - a community
             # repo merely named "hytale-*" does NOT belong to the target.
             owned = apex_label == rec["owner"] or apex_label in rec["owner"].split("-")
 
             # A real secret only counts as the TARGET's leak when it lives in a repo
             # the target owns. A secret-shaped string in a stranger's clone is that
-            # stranger's problem — it must not populate the HIGH section.
+            # stranger's problem - it must not populate the HIGH section.
             if real_secrets and owned:
                 sev, what = Severity.HIGH, f"live secret(s) in target-owned repo: {', '.join(real_secrets[:4])}"
                 is_target_secret = True
             elif real_secrets:
                 sev, what = Severity.LOW, ("secret-shaped strings in a third-party repo "
-                                           "(likely not the target's — verify ownership)")
+                                           "(likely not the target's - verify ownership)")
                 is_target_secret = False
             elif owned:
                 sev, what = Severity.MEDIUM, f"secret-flavoured matches ({', '.join(sorted(secret_dorks)[:2])})"
@@ -123,11 +123,11 @@ class GithubDork(Module):
 
             sample = truncate(rec["fragments"][0], 240) if rec["fragments"] else "(no snippet returned)"
             ctx.add_finding(
-                f"GitHub — {what}: {full}",
+                f"GitHub - {what}: {full}",
                 module=self.name, severity=sev, confidence=Confidence.TENTATIVE, asset=apex,
                 description=(f"Matched in `{full}`" + (" (target-owned)" if owned else " (third-party)")
                             + ". What matched:\n" + sample
-                            + "\nReview the file(s) — search hits are leads, not confirmed leaks."),
+                            + "\nReview the file(s) - search hits are leads, not confirmed leaks."),
                 evidence={"repo": full, "owned": owned, "secret_types": real_secrets,
                           "matched_dorks": sorted(secret_dorks), "snippet": sample,
                           "urls": sorted(rec["hits"])[:6]},

@@ -2,7 +2,7 @@
 
 Identifies which of a curated set of high-value TCP ports are open on in-scope
 IPs. This is a courteous, native connect-scan (a TCP handshake, immediately
-closed) capped to a small port list and rate-limited — enough to surface exposed
+closed) capped to a small port list and rate-limited - enough to surface exposed
 databases, admin services, and dev servers without behaving like a mass scanner.
 When ``naabu`` or ``nmap`` is installed it is used instead for speed and accuracy.
 

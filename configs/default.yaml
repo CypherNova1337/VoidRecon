@@ -117,7 +117,7 @@ reporting:
   formats: [json, markdown, html]
 
 notify:
-  # Optional completion notifications — any/all channels. Prefer env vars or `setup`.
+  # Optional completion notifications - any/all channels. Prefer env vars or `setup`.
   webhook: null                 # Slack or Discord webhook URL (auto-detected)
   telegram_token: null          # Telegram bot token  (env: VOIDRECON_NOTIFY_TELEGRAM_TOKEN)
   telegram_chat_id: null        # Telegram chat id    (env: VOIDRECON_NOTIFY_TELEGRAM_CHAT_ID)

@@ -1,1 +1,1 @@
-"""Vulnerability-correlation modules — map fingerprints to known issues and misconfigurations."""
+"""Vulnerability-correlation modules - map fingerprints to known issues and misconfigurations."""

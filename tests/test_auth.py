@@ -1,4 +1,4 @@
-"""Authenticated-session material reaches modules — including the few that run
+"""Authenticated-session material reaches modules - including the few that run
 their own HTTP client (open_redirect, vhost) instead of the shared one."""
 
 from __future__ import annotations

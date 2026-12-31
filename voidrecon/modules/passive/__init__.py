@@ -1,1 +1,1 @@
-"""Passive reconnaissance modules — quiet OSINT that never touches the target."""
+"""Passive reconnaissance modules - quiet OSINT that never touches the target."""

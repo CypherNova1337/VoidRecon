@@ -1,9 +1,9 @@
-"""Fingerprint pivoting — favicon hashes and tracking IDs.
+"""Fingerprint pivoting - favicon hashes and tracking IDs.
 
 Two of the highest-yield attacker pivots, in one module:
 
 * **Favicon hashing.** Compute the Shodan-style MurmurHash3 of each site's
-  favicon. Identical icons across the internet betray sibling infrastructure —
+  favicon. Identical icons across the internet betray sibling infrastructure - 
   staging clones, shadow copies, and forgotten deployments that reuse the org's
   branding. With a Shodan API key, VoidRecon queries ``http.favicon.hash`` to
   surface those other hosts directly.

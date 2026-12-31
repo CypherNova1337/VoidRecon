@@ -5,12 +5,12 @@ noise: ``utm_source`` goes to an analytics pixel, an OAuth ``code``/``state`` is
 one-time flow token, a docs link's ``?type=sql`` is a content selector. None of
 those are injection surfaces. These helpers let the probes and the candidate
 classifier skip parameters that are known-benign for a given class before spending
-a request — or a HIGH severity — on them.
+a request - or a HIGH severity - on them.
 """
 
 from __future__ import annotations
 
-# Analytics / tracking / campaign params — never an injection surface of any kind.
+# Analytics / tracking / campaign params - never an injection surface of any kind.
 ANALYTICS_PARAMS = {
     "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
     "utm_name", "utm_cid", "utm_reader", "utm_referrer", "utm_social", "utm_brand",
@@ -20,9 +20,9 @@ ANALYTICS_PARAMS = {
     "hsa_acc", "hsa_cam", "hsa_grp", "hsa_ad", "hsa_src", "hsa_tgt", "hsa_kw",
 }
 
-# OAuth / OIDC *token* params — protocol plumbing, single-use, never a sink of
+# OAuth / OIDC *token* params - protocol plumbing, single-use, never a sink of
 # any injection class. NOTE: redirect_uri/callback/return/next live in
-# REDIRECT_PARAMS below, NOT here — they ARE the open-redirect/SSRF surface and
+# REDIRECT_PARAMS below, NOT here - they ARE the open-redirect/SSRF surface and
 # must stay classifiable.
 OAUTH_FLOW_PARAMS = {
     "code", "state", "scope", "response_type", "response_mode", "grant_type",
@@ -31,7 +31,7 @@ OAUTH_FLOW_PARAMS = {
     "code_challenge_method", "code_verifier", "login_hint", "acr_values", "authuser",
 }
 
-# Redirect / SSRF surface params — user-influenced destinations. These are exactly
+# Redirect / SSRF surface params - user-influenced destinations. These are exactly
 # the open-redirect and SSRF sinks, so they must NOT be filtered out as "benign".
 REDIRECT_PARAMS = {
     "url", "redirect", "redirect_uri", "redirect_url", "redirect_to", "redirectto",
@@ -40,7 +40,7 @@ REDIRECT_PARAMS = {
     "out", "u", "r", "rurl", "redir", "link", "forward", "uri", "path", "request_uri",
 }
 
-# Pure presentation / navigation params — not injection surfaces.
+# Pure presentation / navigation params - not injection surfaces.
 PRESENTATION_PARAMS = {
     "lang", "locale", "hl", "language", "theme", "view", "tab", "page", "per_page",
     "sort", "order", "format", "fmt", "version", "v", "_", "cb", "cache", "t", "ts",
@@ -61,7 +61,7 @@ def is_redirect_param(name: str) -> bool:
 
 
 def is_never_injectable(name: str) -> bool:
-    """True for params that are not an injection surface for *any* class —
+    """True for params that are not an injection surface for *any* class - 
     analytics, OAuth *token* plumbing, and pure presentation. Redirect/SSRF
     surface params are deliberately excluded from this set."""
     n = (name or "").lower()
@@ -82,7 +82,7 @@ def worth_injecting(name: str) -> bool:
 # database-backed endpoint." Framework data files (Next.js ``/_next/data/…json``,
 # Nuxt ``/_nuxt/``) are the worst offenders: they respond to any query but have no
 # DB behind them, and SPA rehydration makes their byte-length wobble between
-# identical requests — which is exactly what naive boolean-SQLi detection misreads.
+# identical requests - which is exactly what naive boolean-SQLi detection misreads.
 _STATIC_MARKERS = (
     "/_next/", "/_nuxt/", "/static/", "/static-assets", "/assets/", "/dist/",
     "/build/", "/_astro/", "/cdn-cgi/", "/wp-content/", "/wp-includes/",

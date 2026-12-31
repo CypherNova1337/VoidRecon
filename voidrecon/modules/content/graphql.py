@@ -1,9 +1,9 @@
 """GraphQL deep analysis.
 
 Where ``api_discovery`` only notes that a GraphQL endpoint exists, this module
-works it: a full introspection dump (types, queries, and — the interesting part —
+works it: a full introspection dump (types, queries, and - the interesting part - 
 mutations, flagging destructive/administrative ones), and, when introspection is
-disabled, **field-suggestion harvesting** — GraphQL's "Did you mean X" error
+disabled, **field-suggestion harvesting** - GraphQL's "Did you mean X" error
 hints leak real field names, so a handful of deliberately wrong queries recover
 schema detail even with introspection off. Active and scope-gated.
 """
@@ -89,7 +89,7 @@ class GraphQL(Module):
         if schema:
             await self._dump_schema(ctx, url, schema)
         elif isinstance(data, dict) and ("errors" in data or "data" in data):
-            # Endpoint speaks GraphQL but introspection is off — harvest suggestions.
+            # Endpoint speaks GraphQL but introspection is off - harvest suggestions.
             await self._harvest(ctx, url)
 
     async def _dump_schema(self, ctx: RunContext, url: str, schema: dict) -> None:
@@ -129,7 +129,7 @@ class GraphQL(Module):
                 module=self.name, severity=Severity.LOW, confidence=Confidence.LIKELY,
                 asset=urlparse(url).hostname,
                 description=("Introspection is disabled, but GraphQL 'Did you mean' error suggestions "
-                             "leak real field names — the schema can be reconstructed incrementally."),
+                             "leak real field names - the schema can be reconstructed incrementally."),
                 evidence={"url": url, "suggested_fields": sorted(found)[:40]},
                 tags={"graphql", "suggestion-leak"},
             )

@@ -2,8 +2,8 @@
 
 Recon produces a mountain of URLs and endpoints; the value is knowing which few
 to test first. Using parameter-pattern sets distilled from gf, this module sorts
-every parameterised endpoint into candidate buckets — SQLi, XSS, SSRF, LFI, RCE,
-open-redirect, SSTI, IDOR, debug — so an operator walks straight to the promising
+every parameterised endpoint into candidate buckets - SQLi, XSS, SSRF, LFI, RCE,
+open-redirect, SSTI, IDOR, debug - so an operator walks straight to the promising
 inputs. Pure classification of data already collected: it sends no traffic.
 """
 
@@ -65,7 +65,7 @@ class VulnHints(Module):
             if not parsed.query:
                 continue
             # Static assets (/_next/data/*.json, *.js, *.map, …) are not injection
-            # surfaces — keep them out of the candidate files that feed dalfox/sqlmap.
+            # surfaces - keep them out of the candidate files that feed dalfox/sqlmap.
             if is_static_path(asset.value):
                 continue
             # Only real sinks: drop analytics (utm_*), OAuth-flow tokens (code,
@@ -83,14 +83,14 @@ class VulnHints(Module):
                     buckets.setdefault(cat, set()).add(asset.value)
 
         for cat, urls in buckets.items():
-            # These are name-based *leads* that feed the candidate files — never a
+            # These are name-based *leads* that feed the candidate files - never a
             # confirmed vuln, so they cap at LOW regardless of the class's gf weight.
             ctx.add_finding(
                 f"{len(urls)} {cat.upper()} candidate endpoint(s)",
                 module=self.name, severity=Severity.LOW,
                 confidence=Confidence.TENTATIVE,
                 description=(f"Endpoints carrying parameters commonly associated with {cat.upper()}. "
-                             "Prioritised testing leads — not confirmed vulnerabilities. Feed them to "
+                             "Prioritised testing leads - not confirmed vulnerabilities. Feed them to "
                              "the matching tool (candidates/*.txt)."),
                 evidence={"category": cat, "urls": sorted(urls)[:60], "count": len(urls)},
                 tags={"vuln-hint", f"{cat}-candidate"},

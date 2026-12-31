@@ -2,7 +2,7 @@
 
 The favicon hash is the classic attacker pivot: compute the MurmurHash3 of a
 site's base64-encoded favicon and you can ask Shodan/Censys "what else on the
-internet serves this exact icon?" — instantly surfacing sibling infrastructure,
+internet serves this exact icon?" - instantly surfacing sibling infrastructure,
 staging clones, and shadow assets that share the org's branding.
 
 MurmurHash3 (x86, 32-bit) is implemented natively here so the pivot works with

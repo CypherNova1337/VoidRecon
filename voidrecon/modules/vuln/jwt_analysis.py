@@ -1,10 +1,10 @@
 """JWT detection and analysis.
 
 JSON Web Tokens turn up in cookies, response bodies, and headers, and their
-header/payload are just base64url — readable without the key. This module finds
+header/payload are just base64url - readable without the key. This module finds
 them on in-scope web assets, decodes them, and flags weaknesses: the ``alg:none``
 downgrade, missing expiry, and interesting claims (roles/admin flags) worth
-testing for tampering. It never forges tokens — it reads what's already exposed.
+testing for tampering. It never forges tokens - it reads what's already exposed.
 Active and scope-gated.
 """
 
@@ -42,7 +42,7 @@ def analyze_jwt(header: dict, payload: dict) -> tuple[Severity, list[str]]:
     sev = Severity.INFO
     alg = str((header or {}).get("alg", "")).lower()
     if alg == "none":
-        issues.append("alg:none (unsigned — trivially forgeable)")
+        issues.append("alg:none (unsigned - trivially forgeable)")
         sev = Severity.HIGH
     elif alg.startswith("hs"):
         issues.append(f"symmetric alg {alg.upper()} (forgeable if the secret is weak/leaked)")

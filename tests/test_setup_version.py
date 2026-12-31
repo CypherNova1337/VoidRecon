@@ -30,7 +30,7 @@ def test_advisor_summary_surfaces_play():
                                   asset="api.example.com", tags={"introspection"}))
     text = advisor.summarize(ctx)
     # The Analyst reasons the takeover chain even though no discovery module
-    # recorded x.example.com as an asset — findings are evidence enough.
+    # recorded x.example.com as an asset - findings are evidence enough.
     assert "highest-value play" in text.lower()
     assert "x.example.com" in text
 

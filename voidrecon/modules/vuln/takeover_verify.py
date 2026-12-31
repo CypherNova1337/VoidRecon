@@ -4,7 +4,7 @@ Correlation flags dangling CNAMEs as *candidates*; this module confirms them.
 For each subdomain whose CNAME points at a known SaaS/cloud provider, it fetches
 the page and matches the provider's "unclaimed resource" fingerprint (the classic
 can-i-take-over-xyz signatures). A match promotes the lead to a high-confidence
-finding; a miss leaves it as a candidate. It only reads the response — it never
+finding; a miss leaves it as a candidate. It only reads the response - it never
 registers the third-party resource (which would be acting on the finding, not
 verifying it).
 
@@ -94,7 +94,7 @@ class TakeoverVerify(Module):
                     asset=asset.value,
                     description=(f"{asset.value} points to {provider} ({cname}) and the response carries "
                                  f"{provider}'s unclaimed-resource fingerprint. The subdomain is very "
-                                 "likely takeoverable. Confirm ownership and report — do not claim the "
+                                 "likely takeoverable. Confirm ownership and report - do not claim the "
                                  "resource yourself unless the program authorises it."),
                     evidence={"cname": cname, "provider": provider, "url": f"{scheme}://{asset.value}/"},
                     references=["https://github.com/EdOverflow/can-i-take-over-xyz"],

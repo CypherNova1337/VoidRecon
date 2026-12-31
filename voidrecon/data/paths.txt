@@ -1,6 +1,6 @@
 # VoidRecon content-discovery wordlist (high-signal). One path per line.
 # Override with modules.fuzz.wordlist. Focused on config leaks, admin surfaces,
-# backups, and dev artifacts — the things that actually lead to findings.
+# backups, and dev artifacts: the things that actually lead to findings.
 .git/HEAD
 .git/config
 .gitignore

@@ -1,13 +1,13 @@
 """Native CVE correlation.
 
 Matches product/version fingerprints already collected during probing against a
-bundled signature dataset (``voidrecon/data/cve_signatures.json``) — no network
+bundled signature dataset (``voidrecon/data/cve_signatures.json``) - no network
 traffic, no external scanner. It parses versions out of ``Server`` headers,
 ``X-Powered-By`` / ``X-Jenkins`` / generator headers, and detected technologies,
 then flags any that fall inside a known-CVE version range.
 
 This is deliberately conservative and honest: it only fires when a *version* is
-known and lands in range, and every hit is advisory — confirm before reporting.
+known and lands in range, and every hit is advisory - confirm before reporting.
 The dataset is a curated starter set, not an exhaustive feed; extend it freely.
 """
 
@@ -48,7 +48,7 @@ _OS_TOKENS = {
 
 
 def detect_os(asset) -> str | None:
-    """Best-effort server-side OS from banners/headers/tech. None when unknown —
+    """Best-effort server-side OS from banners/headers/tech. None when unknown - 
     and 'unknown' must not satisfy an OS-gated CVE."""
     blob_parts = [str(asset.attrs.get("http_server") or "")]
     fp = asset.attrs.get("fp_headers") or {}
@@ -128,7 +128,7 @@ class CveMatch(Module):
                       hits, len(signatures))
 
     def _extract_pairs(self, asset) -> list[tuple[str, str, str]]:
-        """(product, version, source) — source records where the version was read
+        """(product, version, source) - source records where the version was read
         from so a reviewer can weigh it (a Server banner is spoofable)."""
         pairs: list[tuple[str, str, str]] = []
         sourced: list[tuple[str, str]] = []   # (string, source-label)
@@ -162,7 +162,7 @@ class CveMatch(Module):
                 if not in_range(version, cve.get("min"), cve.get("max")):
                     continue
                 # OS gate: an OS-specific CVE needs positive server-side OS evidence
-                # for that OS. Unknown OS does NOT satisfy it — that's the fix for
+                # for that OS. Unknown OS does NOT satisfy it - that's the fix for
                 # 12 false criticals off a bare PHP version.
                 need_os = (cve.get("os") or "").lower()
                 if need_os and os_seen != need_os:
@@ -177,7 +177,7 @@ class CveMatch(Module):
                         f"Fingerprinted {sig['product']} {version} (from {source}) falls within the "
                         f"affected range for {cve['id']}"
                         + (f", and the host shows {need_os} server-side" if need_os else "")
-                        + ". Confirm the exact build and exploitability before reporting — banners "
+                        + ". Confirm the exact build and exploitability before reporting - banners "
                         "can be spoofed or back-patched."
                     ),
                     evidence={"product": sig["product"], "version": version, "cve": cve["id"],
