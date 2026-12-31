@@ -4,7 +4,7 @@ Goes a step past classifying a parameter as SQLi-shaped: it actually probes.
 Error-based detection injects a quote and looks for database error signatures;
 boolean-based detection compares an always-true condition (should match the
 baseline) against an always-false one (should differ). A positive on either is a
-strong, reportable candidate. Benign payloads only — it confirms, it doesn't dump
+strong, reportable candidate. Benign payloads only - it confirms, it doesn't dump
 data. Active, scope-gated, opt-in.
 """
 
@@ -74,14 +74,14 @@ class SqliProbe(Module):
             if not parsed.query:
                 continue
             # Static assets (/_next/data/*.json, *.js, *.map, …) have no database
-            # behind them — probing them only manufactures FPs off SPA rehydration.
+            # behind them - probing them only manufactures FPs off SPA rehydration.
             if is_static_path(a.value):
                 continue
             host = parsed.hostname
             if not host or not ctx.can_touch(host):
                 continue
             for p, vals in parse_qs(parsed.query).items():
-                # Analytics/OAuth/presentation params are not SQL sinks — don't
+                # Analytics/OAuth/presentation params are not SQL sinks - don't
                 # waste a probe or risk a false positive on them (e.g. utm_source).
                 if not worth_injecting(p):
                     continue
@@ -98,7 +98,7 @@ class SqliProbe(Module):
         return urlunparse(parsed._replace(query=urlencode(qs, doseq=True)))
 
     async def _probe(self, ctx: RunContext, url: str, param: str, value: str) -> bool:
-        # Baseline first — needed to prove any signal is *injection-induced*.
+        # Baseline first - needed to prove any signal is *injection-induced*.
         base = await ctx.http.get(self._mutate(url, param, value))
         if base is None:
             return False
@@ -118,14 +118,14 @@ class SqliProbe(Module):
         # client-rehydrated apps) return different byte counts on identical requests;
         # a naive true/false length diff there is pure noise. So: (1) confirm the
         # baseline is reproducible, (2) require true≈baseline AND false clearly
-        # different, (3) require that pattern to repeat — a one-off diff isn't SQLi.
+        # different, (3) require that pattern to repeat - a one-off diff isn't SQLi.
         base_samples = await self._sample_lens(ctx, url, param, value, n=3)
         if base_samples is None:
             return False
         base_len = sum(base_samples) / len(base_samples)
         noise = max(256, base_len * 0.06)
         if (max(base_samples) - min(base_samples)) > noise:
-            self.log.debug("sqli: %s?%s endpoint is non-deterministic — skipping boolean", url, param)
+            self.log.debug("sqli: %s?%s endpoint is non-deterministic - skipping boolean", url, param)
             return False
 
         for true_p, false_p in ((f"{value} AND 1=1", f"{value} AND 1=2"),
@@ -163,7 +163,7 @@ class SqliProbe(Module):
     def _report(self, ctx, url, param, technique, evidence):
         from voidrecon.utils.text import short_url
         ctx.add_finding(
-            f"SQL injection candidate ({technique}) in '{param}' — {short_url(url)}",
+            f"SQL injection candidate ({technique}) in '{param}' - {short_url(url)}",
             module=self.name, severity=Severity.HIGH, confidence=Confidence.TENTATIVE,
             asset=urlparse(url).hostname,
             description=(f"The parameter shows {technique} SQL-injection behaviour. Confirm manually with "

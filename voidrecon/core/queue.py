@@ -1,7 +1,7 @@
 """Distributed work queue over shared SQLite.
 
-For large engagements you want several workers — processes on one box, or
-machines pointing at the same shared DB file — chewing through a list of targets
+For large engagements you want several workers - processes on one box, or
+machines pointing at the same shared DB file - chewing through a list of targets
 in parallel, all writing results into one datastore. This is a small SQLite-backed
 job queue with atomic claiming (``BEGIN IMMEDIATE`` + guarded update), safe for
 concurrent workers via WAL mode and a busy timeout.

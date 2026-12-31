@@ -1,7 +1,7 @@
 """SSRF probing (out-of-band + in-band signals).
 
 Server-side request forgery is usually blind, so real confirmation needs an
-out-of-band listener. Given an OOB domain you control (``oob.domain`` — e.g. an
+out-of-band listener. Given an OOB domain you control (``oob.domain`` - e.g. an
 interactsh domain), this module injects a unique callback URL into every
 SSRF-shaped parameter and reports the tokens dispatched, so a hit on your listener
 maps straight back to the vulnerable parameter. It also flags in-band signals
@@ -46,7 +46,7 @@ class SsrfProbe(Module):
             self.log.info("no SSRF-shaped parameters to test")
             return
         if not oob:
-            self.log.info("no oob.domain set — SSRF is blind without a listener; "
+            self.log.info("no oob.domain set - SSRF is blind without a listener; "
                           "set oob.domain (e.g. an interactsh domain) to enable OOB testing")
         cap = int(ctx.config.get("modules.ssrf_probe.max_targets", 200))
         targets = targets[:cap]
@@ -60,7 +60,7 @@ class SsrfProbe(Module):
         await asyncio.gather(*(worker(t) for t in targets))
         if dispatched and oob:
             ctx.add_finding(
-                f"SSRF OOB callbacks dispatched ({len(dispatched)}) — check your listener at {oob}",
+                f"SSRF OOB callbacks dispatched ({len(dispatched)}) - check your listener at {oob}",
                 module=self.name, severity=Severity.INFO, confidence=Confidence.TENTATIVE,
                 description=("Unique callback URLs were injected into SSRF-shaped parameters. Any hit on "
                              "your OOB listener confirms SSRF; match the subdomain token back to the "
@@ -109,7 +109,7 @@ class SsrfProbe(Module):
                         f"SSRF in-band signal: {url} (parameter '{param}')",
                         module=self.name, severity=Severity.MEDIUM, confidence=Confidence.TENTATIVE,
                         asset=urlparse(url).hostname,
-                        description="The server produced a network-fetch error when given a URL parameter — "
+                        description="The server produced a network-fetch error when given a URL parameter - "
                                     "it is making server-side requests. Test for SSRF to internal targets.",
                         evidence={"url": url, "param": param, "signal": sig}, tags={"ssrf"})
                     break

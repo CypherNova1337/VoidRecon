@@ -1,4 +1,4 @@
-# VoidRecon — all-in-one image: the framework plus the best-in-class binaries it
+# VoidRecon - all-in-one image: the framework plus the best-in-class binaries it
 # orchestrates, so the hybrid fast-path is always hot.
 #
 #   docker build -t voidrecon .

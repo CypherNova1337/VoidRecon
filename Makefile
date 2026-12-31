@@ -1,7 +1,7 @@
 .PHONY: help setup install test lint fmt run clean
 
 help:
-	@echo "VoidRecon — make targets:"
+	@echo "VoidRecon: make targets:"
 	@echo "  setup    Install package with dev + full extras (editable)"
 	@echo "  test     Run the test suite (pytest)"
 	@echo "  lint     Lint the codebase (ruff)"

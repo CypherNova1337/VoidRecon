@@ -3,7 +3,7 @@
 VoidRecon is hybrid: it has native logic for everything essential, but when a
 best-in-class tool is installed it will happily orchestrate it. Modules ask the
 registry whether a tool is available and, if so, run it through :func:`run_tool`,
-which handles argument lists, timeouts, and line-oriented output — never a shell
+which handles argument lists, timeouts, and line-oriented output - never a shell
 string, so there is no shell-injection surface.
 """
 
@@ -35,7 +35,7 @@ KNOWN_TOOLS: dict[str, str] = {
     "gospider": "crawling",
     "whois": "registration lookup",
     "gowitness": "screenshotting",
-    # VoidSec-Hub tooling — used automatically when installed.
+    # VoidSec-Hub tooling - used automatically when installed.
     "dns-helix": "fast DNS permutation scanner + resolver",
     "paramvoid": "HTTP parameter discovery",
     "sourcemapper": "javascript source-map extraction",

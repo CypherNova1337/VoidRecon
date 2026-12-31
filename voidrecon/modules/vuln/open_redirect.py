@@ -3,7 +3,7 @@
 Redirect parameters that send the browser wherever the value points are a classic
 bug (phishing, OAuth token theft, SSRF stepping-stone). This module takes
 endpoints whose parameters look redirect-related, swaps in a canary destination,
-and checks whether the server actually redirects off-site to it — confirming the
+and checks whether the server actually redirects off-site to it - confirming the
 open redirect rather than just flagging the parameter. Active, scope-gated,
 opt-in; it only ever redirects to a harmless canary host.
 """
@@ -101,7 +101,7 @@ class OpenRedirect(Module):
             confirmed = True
         if confirmed:
             ctx.add_finding(
-                f"Open redirect in '{param}' — {short_url(url)}",
+                f"Open redirect in '{param}' - {short_url(url)}",
                 module=self.name, severity=Severity.MEDIUM, confidence=Confidence.CONFIRMED,
                 asset=parsed.hostname,
                 description=("The parameter redirects the browser to an attacker-controlled host. "

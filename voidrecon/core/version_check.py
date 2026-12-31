@@ -1,7 +1,7 @@
 """Lightweight "is a newer version available?" check.
 
 Fetches the version declared on the project's default branch and compares it to
-what's running. It only *notifies* — it never updates on its own. The result is
+what's running. It only *notifies* - it never updates on its own. The result is
 cached for a day so it costs nothing on repeat runs, the network call is
 best-effort with a short timeout, and it can be disabled with ``--no-update-check``
 or ``VOIDRECON_NO_UPDATE_CHECK=1``.

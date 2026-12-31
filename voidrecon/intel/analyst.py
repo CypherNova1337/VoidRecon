@@ -1,11 +1,11 @@
-"""The Analyst — VoidRecon's built-in reasoning layer (keyless, always on).
+"""The Analyst - VoidRecon's built-in reasoning layer (keyless, always on).
 
 Scoring says *which* host to look at; correlation emits raw joins. The Analyst is
 the part that reasons like an operator: for each promising target it fuses the
 host's own signals (name tokens, HTTP posture, tech) with the findings actually
 landed on it, recognises multi-signal *attack chains* that only make sense when
 several things co-occur on the same host, and writes a concrete, evidence-grounded
-brief — what this host is, why it matters, and the exact play to run next.
+brief - what this host is, why it matters, and the exact play to run next.
 
 It needs no API key and makes no network calls, so it is always available and
 never rate-limited. When the optional LLM layer is enabled it is *seeded* with the
@@ -21,18 +21,18 @@ from voidrecon.utils import net
 from voidrecon.utils.text import truncate
 
 # Attack chains recognised from the *combined* signal set on a single host. Each
-# chain fires only when every required signal is present together — that
+# chain fires only when every required signal is present together - that
 # co-occurrence is the insight a flat finding list misses.
 # (name, required-signals, impact 0-100, the play, optional command template)
 _CHAINS: list[tuple[str, set[str], int, str, str | None]] = [
     ("Leaked credential → authenticated access",
      {"secret", "auth-gate"}, 92,
      "A secret leaks on a host that also gates access. Validate the secret against "
-     "the login/API — a live key walks you straight past the gate.", None),
+     "the login/API - a live key walks you straight past the gate.", None),
     ("Exposed config/backup → credential recovery → login",
      {"exposure", "auth-gate"}, 88,
      "Exposed config/backup next to a login gate. Recover credentials from the "
-     "exposure, then authenticate — a very common full-access chain.", None),
+     "exposure, then authenticate - a very common full-access chain.", None),
     ("SQLi on a privileged surface",
      {"sqli", "admin"}, 86,
      "A SQL-injection candidate on an admin/privileged host. Confirm carefully "
@@ -40,12 +40,12 @@ _CHAINS: list[tuple[str, set[str], int, str, str | None]] = [
      "sqlmap -u '{url}' --batch --risk 2 --level 3"),
     ("SQLi behind an auth gate",
      {"sqli", "auth-gate"}, 82,
-     "SQLi candidate on an authenticated surface — reachable once you clear the "
+     "SQLi candidate on an authenticated surface - reachable once you clear the "
      "gate, and authenticated endpoints are often less hardened.",
      "sqlmap -u '{url}' --batch"),
     ("SSTI → RCE on an app host",
      {"ssti"}, 84,
-     "SSTI candidate — build the engine-specific payload; template injection "
+     "SSTI candidate - build the engine-specific payload; template injection "
      "escalates to remote code execution more often than not.", None),
     ("GraphQL introspection → privileged mutations",
      {"introspection"}, 80,
@@ -62,7 +62,7 @@ _CHAINS: list[tuple[str, set[str], int, str, str | None]] = [
      "origin, skipping the edge protections.", None),
     ("Reflected XSS on a juicy host",
      {"xss", "auth-gate"}, 60,
-     "Reflected, unencoded input on an authenticated surface — session-scoped XSS "
+     "Reflected, unencoded input on an authenticated surface - session-scoped XSS "
      "is worth more than an anonymous reflection.", None),
     ("Exposed admin surface",
      {"admin", "auth-gate"}, 58,
@@ -139,11 +139,11 @@ def _dossier(asset, findings) -> dict:
     if "auth-gate" in signals:
         posture.append("behind an auth gate")
     if asset.attrs.get("http_title"):
-        posture.append(f"“{truncate(str(asset.attrs['http_title']), 40)}”")
+        posture.append(f"'{truncate(str(asset.attrs['http_title']), 40)}'")
     descriptor = (", ".join(role_bits) + " host") if role_bits else f"{asset.kind.value}"
 
     # The brief: one grounded sentence a hunter can act on.
-    parts = [f"{asset.value} (score {asset.score:.0f}) — {descriptor}"]
+    parts = [f"{asset.value} (score {asset.score:.0f}) - {descriptor}"]
     if posture:
         parts.append(" " + ", ".join(posture))
     if findings:
@@ -153,9 +153,9 @@ def _dossier(asset, findings) -> dict:
                          f"{truncate(top_finding.title, 80)}")
     parts.append(".")
     # Non-prod hosts are often excluded from a program's scope even under a
-    # wildcard — nudge the operator to check before spending time on them.
+    # wildcard - nudge the operator to check before spending time on them.
     if {"staging", "dev", "test", "uat"} & signals:
-        parts.append(" ⚠ non-prod host — confirm it's in your program's scope.")
+        parts.append(" ⚠ non-prod host - confirm it's in your program's scope.")
     if chains:
         parts.append(f" Play → {chains[0]['how']}")
     brief = "".join(parts)
@@ -184,7 +184,7 @@ def _rank(sev_value: str) -> int:
 
 def _lookup_or_synth(store, key: str, findings):
     """Return the stored asset for a finding-bearing host, or a lightweight
-    stand-in scored from its findings — so a host we found a bug on is reasoned
+    stand-in scored from its findings - so a host we found a bug on is reasoned
     about even if no discovery module recorded it as an asset."""
     from voidrecon.core.models import Asset
 
@@ -206,7 +206,7 @@ def analyze(ctx, limit: int = 10) -> dict:
     kinds = {AssetKind.SUBDOMAIN, AssetKind.DOMAIN, AssetKind.URL, AssetKind.IP}
 
     # Candidate hosts: the top-scored assets, plus every host a finding names
-    # (findings are evidence — never let one fall out for want of a scored asset).
+    # (findings are evidence - never let one fall out for want of a scored asset).
     candidates: dict[str, object] = {}
     for asset in top_assets(store, limit=limit * 3, kinds=kinds):
         candidates.setdefault(asset.value.lower(), asset)
@@ -219,12 +219,12 @@ def analyze(ctx, limit: int = 10) -> dict:
         # Never headline a play on a host the scope engine says is out of bounds…
         if getattr(asset, "scope_state", None) == ScopeState.OUT_OF_SCOPE:
             continue
-        # …nor on shared-platform tenants or wildcard fan-out — those aren't the
+        # …nor on shared-platform tenants or wildcard fan-out - those aren't the
         # target's own surface (a wordpress.com blog, a catch-all mirror).
         if {"platform-tenant", "wildcard"} & set(getattr(asset, "tags", set())):
             continue
         # …or on an off-domain host the crawler wandered onto (links, OAuth
-        # redirects) — those are not the target's attack surface.
+        # redirects) - those are not the target's attack surface.
         if asset.kind in (AssetKind.SUBDOMAIN, AssetKind.DOMAIN, AssetKind.URL, AssetKind.ENDPOINT):
             host = net.host_from_url(asset.value) if asset.kind in (AssetKind.URL, AssetKind.ENDPOINT) \
                 else asset.value
@@ -280,13 +280,13 @@ def _summary(ctx, targets: list[dict], plays: list[dict]) -> str:
 
     if plays:
         best = plays[0]
-        lines.append(f"Highest-value play: {best['name']} on {best['asset']} — {best['how']}")
+        lines.append(f"Highest-value play: {best['name']} on {best['asset']} - {best['how']}")
 
     if targets:
         head = "; ".join(f"{t['asset']} ({t['score']:.0f})" for t in targets[:5])
         lines.append(f"Start here: {head}.")
     else:
-        lines.append("No high-priority targets stood out yet — enable the opt-in active "
+        lines.append("No high-priority targets stood out yet - enable the opt-in active "
                      "modules (fuzz, param_discovery, injection probes) on the top hosts and re-run.")
 
     return " ".join(lines).strip()

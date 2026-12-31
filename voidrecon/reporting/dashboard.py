@@ -3,7 +3,7 @@
 Renders a self-contained HTML view across many runs of a target: how the attack
 surface (subdomains, live hosts, services) and findings have moved over time, and
 which assets appeared most recently. Built from the saved ``voidrecon.json`` run
-files — no recon is performed.
+files - no recon is performed.
 """
 
 from __future__ import annotations
@@ -83,7 +83,7 @@ def build_dashboard(run_paths: list[Path], target: str | None = None) -> str:
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoidRecon Trends — {esc(title)}</title>
+<title>VoidRecon Trends - {esc(title)}</title>
 <style>
   :root {{ --bg:#0d1117; --panel:#161b22; --border:#30363d; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }}
   * {{ box-sizing:border-box; }}
@@ -118,7 +118,7 @@ def build_dashboard(run_paths: list[Path], target: str | None = None) -> str:
     <tbody>{table_rows or '<tr><td colspan=6>No runs.</td></tr>'}</tbody></table>
   </section>
 </main>
-<footer>VoidRecon — authorized security testing only.</footer>
+<footer>VoidRecon - authorized security testing only.</footer>
 </body></html>"""
 
 

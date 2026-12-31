@@ -3,13 +3,13 @@
 Safely tests parameterised endpoints for several high-value injection classes and
 reports *candidates* to verify by hand:
 
-* **SSTI** — inject template arithmetic with an improbable product and look for the
+* **SSTI** - inject template arithmetic with an improbable product and look for the
   evaluated result reflected back.
-* **CRLF / header injection** — inject an encoded newline + marker header and check
+* **CRLF / header injection** - inject an encoded newline + marker header and check
   whether it appears in the response headers.
-* **Reflected XSS context** — inject a marker with HTML metacharacters and check
+* **Reflected XSS context** - inject a marker with HTML metacharacters and check
   whether it comes back unencoded (i.e. lands in an HTML sink).
-* **Web cache deception** — request a dynamic path with an appended static
+* **Web cache deception** - request a dynamic path with an appended static
   extension and see if it still returns the dynamic body with a cacheable response.
 
 All payloads are benign markers. Active, scope-gated, opt-in.
@@ -109,11 +109,11 @@ class InjectionProbe(Module):
             resp = await ctx.http.get(self._mutate(url, param, payload))
             if resp is not None and expect in resp.text and payload not in resp.text:
                 ctx.add_finding(
-                    f"SSTI candidate in '{param}' — {short_url(url)}",
+                    f"SSTI candidate in '{param}' - {short_url(url)}",
                     module=self.name, severity=Severity.HIGH, confidence=Confidence.TENTATIVE,
                     asset=urlparse(url).hostname,
                     description=("A template-arithmetic payload was evaluated server-side (the product "
-                                 "was reflected). Strong server-side template injection candidate — verify."),
+                                 "was reflected). Strong server-side template injection candidate - verify."),
                     evidence={"url": url, "param": param, "payload": payload, "expected": expect},
                     tags={"ssti", "injection"},
                 )
@@ -126,10 +126,10 @@ class InjectionProbe(Module):
         resp = await ctx.http.get(self._mutate(url, param, payload))
         if resp is not None and f'{marker}"><svg' in resp.text:
             ctx.add_finding(
-                f"Reflected XSS candidate in '{param}' — {short_url(url)}",
+                f"Reflected XSS candidate in '{param}' - {short_url(url)}",
                 module=self.name, severity=Severity.MEDIUM, confidence=Confidence.TENTATIVE,
                 asset=urlparse(url).hostname,
-                description=("HTML metacharacters were reflected unencoded into the response — the input "
+                description=("HTML metacharacters were reflected unencoded into the response - the input "
                              "reaches an HTML sink. Confirm the execution context before reporting."),
                 evidence={"url": url, "param": param, "marker": marker},
                 tags={"xss", "injection"},
@@ -143,10 +143,10 @@ class InjectionProbe(Module):
         resp = await ctx.http.get(self._mutate(url, param, payload))
         if resp is not None and crlf_detected(dict(resp.headers), marker):
             ctx.add_finding(
-                f"CRLF / header injection candidate in '{param}' — {short_url(url)}",
+                f"CRLF / header injection candidate in '{param}' - {short_url(url)}",
                 module=self.name, severity=Severity.MEDIUM, confidence=Confidence.LIKELY,
                 asset=urlparse(url).hostname,
-                description="An injected CRLF sequence produced a new response header — header/response splitting.",
+                description="An injected CRLF sequence produced a new response header - header/response splitting.",
                 evidence={"url": url, "param": param, "injected_header": marker},
                 tags={"crlf", "injection"},
             )
@@ -171,7 +171,7 @@ class InjectionProbe(Module):
                 ctx.add_finding(
                     f"Web-cache-deception candidate: {host}",
                     module=self.name, severity=Severity.LOW, confidence=Confidence.TENTATIVE, asset=host,
-                    description=("A static-looking URL returned cacheable HTML — if authenticated pages are "
+                    description=("A static-looking URL returned cacheable HTML - if authenticated pages are "
                                  "cached this way, a cache-deception attack may expose other users' content."),
                     evidence={"url": variant, "cache_control": r.headers.get("cache-control"),
                               "content_type": ctype},

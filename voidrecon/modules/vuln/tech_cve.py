@@ -1,6 +1,6 @@
 """Vulnerability correlation (extension point + nuclei orchestration).
 
-Maps what we know about a host — technologies, versions, exposed services — to
+Maps what we know about a host - technologies, versions, exposed services - to
 known-issue signatures. The template-based engine (``nuclei``) is orchestrated
 now when installed, scanning only in-scope web assets. A native correlation layer
 that matches fingerprinted product/versions against a local CVE dataset is
@@ -42,7 +42,7 @@ class TechCve(Module):
         self._flag_risky_tech(ctx)
 
         if not ctx.tools.has("nuclei"):
-            self.log.info("nuclei not installed — skipping template scan (native CVE matching planned)")
+            self.log.info("nuclei not installed - skipping template scan (native CVE matching planned)")
             return
         await self._run_nuclei(ctx)
 
@@ -56,7 +56,7 @@ class TechCve(Module):
                 ctx.add_finding(
                     f"Sensitive application exposed on {asset.value}",
                     module=self.name, severity=Severity.MEDIUM, asset=asset.value,
-                    description="A management/admin application was fingerprinted — review exposure and authentication.",
+                    description="A management/admin application was fingerprinted - review exposure and authentication.",
                     evidence={"technologies": sorted(techs), "title": title},
                     tags={"exposed-app"},
                 )

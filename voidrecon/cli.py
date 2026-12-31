@@ -88,7 +88,7 @@ _BANNER = r"""
 def _build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="voidrecon",
-        description="VoidRecon — adversary-minded reconnaissance for authorized engagements. (by VoidSec-Hub)",
+        description="VoidRecon - adversary-minded reconnaissance for authorized engagements. (by VoidSec-Hub)",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     p.add_argument("--version", action="version", version=f"VoidRecon {__version__} ({__codename__})")
@@ -113,7 +113,7 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument(
         "-A", "--aggressive", action="store_true",
         help="Maximum-coverage recon: active mode + every opt-in module + heavier throughput. "
-             "Loud and intrusive — requires confirmation (or --yes).",
+             "Loud and intrusive - requires confirmation (or --yes).",
     )
     run.add_argument("-y", "--yes", action="store_true", help="Skip the aggressive-mode confirmation prompt (for automation)")
     run.add_argument("-p", "--profile", choices=["passive", "quick", "standard", "deep", "stealth"],
@@ -133,7 +133,7 @@ def _build_parser() -> argparse.ArgumentParser:
     run.add_argument("--cookie", action="append", default=[],
                      help="Auth cookie 'name=value' sent on every active request (repeatable)")
     run.add_argument("--bearer", help="Shorthand for --header 'Authorization: Bearer <token>'")
-    run.add_argument("--login-url", help="Login form URL — VoidRecon logs in via a browser and reuses the session")
+    run.add_argument("--login-url", help="Login form URL - VoidRecon logs in via a browser and reuses the session")
     run.add_argument("--login-user", help="Username/email for --login-url")
     run.add_argument("--login-pass", help="Password for --login-url")
     run.add_argument("--formats", help="Report formats (comma): json,markdown,html")
@@ -245,7 +245,7 @@ def _load_scope_file(path: str) -> tuple[list[str], list[str]]:
 
 
 def _read_targets_file(path: str) -> list[str]:
-    """Read a plain target list — one entry per line — and normalise each to a
+    """Read a plain target list - one entry per line - and normalise each to a
     bare host.
 
     Accepts any text file. Every form of the same target reduces to the host:
@@ -361,13 +361,13 @@ def _confirm_aggressive(scope: Scope, assume_yes: bool) -> bool:
     targets = ", ".join(scope.seeds) or "the provided scope"
     warning = f"""
 {'=' * 68}
-  ⚠  AGGRESSIVE MODE — LOUD, INTRUSIVE, HIGH-VOLUME RECON
+  ⚠  AGGRESSIVE MODE - LOUD, INTRUSIVE, HIGH-VOLUME RECON
 {'=' * 68}
   This enables ACTIVE interaction with the target and EVERY opt-in
   module (HTTP probing, port scanning, crawling, JS mining, template
   scanning) at elevated request rates.
 
-  Only in-scope, resolving assets are ever touched — but this WILL be
+  Only in-scope, resolving assets are ever touched - but this WILL be
   noticed. It generates significant traffic and may trip rate limits,
   WAFs, or IDS/IPS.
 
@@ -460,7 +460,7 @@ async def _run(args) -> int:
         newer = version_check.check()
         if newer:
             log.warning("[bold yellow]Update available:[/] VoidRecon %s is out "
-                        "(running %s) — run 'voidrecon update'", newer, __version__)
+                        "(running %s) - run 'voidrecon update'", newer, __version__)
 
     aggressive = bool(cfg.get("opsec.aggressive", False))
     if aggressive and not _confirm_aggressive(scope, args.yes):
@@ -469,16 +469,16 @@ async def _run(args) -> int:
         return 3
 
     log.info("run id: [bold]%s[/]", ctx.run_id)
-    log.info("seeds: %s", ", ".join(scope.seeds) or "—")
+    log.info("seeds: %s", ", ".join(scope.seeds) or "-")
     if aggressive:
-        log.info("mode: [bold red]AGGRESSIVE[/] — active + all opt-in modules, heavier throughput")
+        log.info("mode: [bold red]AGGRESSIVE[/] - active + all opt-in modules, heavier throughput")
     else:
         log.info("active mode: %s", "[bold red]ON[/]" if ctx.active_allowed else "off (passive only)")
     tools = ctx.tools.available()
     if tools:
         log.info("external tools available: %s", ", ".join(sorted(tools)))
 
-    # Authenticated login (scripted browser) — captured cookies feed active modules.
+    # Authenticated login (scripted browser) - captured cookies feed active modules.
     login_cfg = dict(cfg.get("auth.login", {}) or {})
     for flag, key in (("login_url", "url"), ("login_user", "username"), ("login_pass", "password")):
         if getattr(args, flag, None):
@@ -494,7 +494,7 @@ async def _run(args) -> int:
             cfg.set("auth.cookies", merged)
             log.info("authenticated session active (%d cookies)", len(cookies))
         else:
-            log.warning("login produced no session — continuing unauthenticated")
+            log.warning("login produced no session - continuing unauthenticated")
 
     phases = None
     if args.phases:
@@ -539,16 +539,16 @@ async def _run(args) -> int:
             log.info("persisted run to %s", db_path)
 
     counts = ctx.store.counts()
-    log.info("[bold green]done[/] in %ss — %s", summary["elapsed"],
+    log.info("[bold green]done[/] in %ss - %s", summary["elapsed"],
              ", ".join(f"{v} {k}" for k, v in counts.items() if v))
     for fmt, path in written.items():
         log.info("report (%s): %s", fmt, path)
 
-    # Recon coverage — surface silently-failed sources so a zero is explained.
+    # Recon coverage - surface silently-failed sources so a zero is explained.
     if not args.quiet:
         _print_recon_coverage(reporter)
 
-    # The Analyst — grounded read + the battle plan (top plays), then the plan.
+    # The Analyst - grounded read + the battle plan (top plays), then the plan.
     advice = getattr(ctx.store, "advice", []) or []
     summary_txt = getattr(ctx.store, "advice_summary", "")
     plan = getattr(ctx.store, "battle_plan", None) or {}
@@ -556,7 +556,7 @@ async def _run(args) -> int:
         print(f"\n\033[1mAnalyst read:\033[0m {summary_txt}")
     plays = (plan.get("plays") or [])[:4]
     if plays and not args.quiet:
-        print("\n\033[1mAttack plan — highest-value plays:\033[0m")
+        print("\n\033[1mAttack plan - highest-value plays:\033[0m")
         for i, p in enumerate(plays, 1):
             print(f"  {i}. \033[36m{p['name']}\033[0m on {p['asset']}  \033[2m(impact {p['impact']})\033[0m")
             print(f"     {p['how']}")
@@ -780,7 +780,7 @@ async def _cmd_worker(args) -> int:
             print(f"job {job['id']} failed: {exc}", file=sys.stderr)
         if args.once:
             break
-    print(f"\nworker done — processed {processed} job(s). stats: {q.stats()}")
+    print(f"\nworker done - processed {processed} job(s). stats: {q.stats()}")
     return 0
 
 
@@ -794,7 +794,7 @@ def _cmd_setup(args) -> int:
     from voidrecon.core.paths import user_data_dir
 
     print(_BANNER)
-    print("VoidRecon setup — configure optional API keys & notifications.")
+    print("VoidRecon setup - configure optional API keys & notifications.")
     print("Everything is optional; press Enter to skip. Values are saved to your user config.\n")
 
     def ask(label, secret=False):
@@ -890,9 +890,9 @@ def _cmd_update(args) -> int:
 
 def _cmd_wizard(args) -> int:
     print(_BANNER)
-    print("VoidRecon guided setup — press Enter to accept the [default].\n")
+    print("VoidRecon guided setup - press Enter to accept the [default].\n")
     try:
-        raw = input("  Target domain(s), space-separated — or a path to a list file: ").strip()
+        raw = input("  Target domain(s), space-separated - or a path to a list file: ").strip()
         if not raw:
             print("no target given.", file=sys.stderr)
             return 2
@@ -918,7 +918,7 @@ def _cmd_wizard(args) -> int:
                 print("no usable target given.", file=sys.stderr)
                 return 2
         print("\n  Intensity:")
-        print("    1) passive   (quiet OSINT only — always safe)")
+        print("    1) passive   (quiet OSINT only - always safe)")
         print("    2) quick     (active, fast, essentials)")
         print("    3) standard  (active, default depth)  [default]")
         print("    4) deep      (active, every module)")
@@ -928,7 +928,7 @@ def _cmd_wizard(args) -> int:
                    "4": "deep", "5": "stealth"}.get(choice, "standard")
         ai = input("  Enable AI/LLM analysis? (needs a key) [y/N]: ").strip().lower() in ("y", "yes")
 
-        # Authenticated session — only worthwhile once we're touching the target,
+        # Authenticated session - only worthwhile once we're touching the target,
         # but it dramatically widens active coverage (logged-in pages, authed APIs).
         cookies, headers, bearer = [], [], None
         login_url = login_user = login_pass = None
@@ -993,7 +993,7 @@ def _print_recon_coverage(reporter) -> None:
         names = ", ".join(h["source"] for h in problems)
         print(f"\n  \033[33m⚠ {len(problems)} source(s) failed (rate-limited/blocked/timed out): "
               f"{names}.\033[0m")
-        print("    An empty section may be a failed source, not an empty target — "
+        print("    An empty section may be a failed source, not an empty target - "
               "add API keys (voidrecon setup) or re-run to fill gaps.")
 
 
@@ -1012,9 +1012,9 @@ def _cmd_serve(args) -> int:
 
 def _cmd_scope(args) -> int:
     scope = _build_scope(args, wildcard_apex=True)
-    print("Seeds:      ", ", ".join(scope.seeds) or "—")
-    print("Include:    ", ", ".join(r.raw for r in scope.include) or "—")
-    print("Exclude:    ", ", ".join(r.raw for r in scope.exclude) or "—")
+    print("Seeds:      ", ", ".join(scope.seeds) or "-")
+    print("Include:    ", ", ".join(r.raw for r in scope.include) or "-")
+    print("Exclude:    ", ", ".join(r.raw for r in scope.exclude) or "-")
     if args.check:
         state = scope.classify(args.check)
         active = scope.allows_active(args.check)

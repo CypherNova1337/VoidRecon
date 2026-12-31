@@ -1,8 +1,8 @@
-"""Web crawling — native BFS crawler with form & parameter mapping.
+"""Web crawling - native BFS crawler with form & parameter mapping.
 
 Builds an endpoint and parameter map the way an attacker enumerates an app:
 breadth-first from every live in-scope page, following same-scope links, and
-harvesting the things that become test cases — query parameters, form actions and
+harvesting the things that become test cases - query parameters, form actions and
 their input names, and paths disclosed by ``robots.txt`` / ``sitemap.xml`` (which
 operators read precisely because they list the paths someone wanted hidden).
 

@@ -3,7 +3,7 @@
 Loads each in-scope web page in a real browser with a ``__proto__[...]`` payload
 in the query string and hash, then checks whether ``Object.prototype`` actually
 got polluted. Because it uses a live JS engine, a positive is a genuine confirmed
-client-side prototype-pollution sink — not a guess. Requires Playwright; active,
+client-side prototype-pollution sink - not a guess. Requires Playwright; active,
 scope-gated, opt-in.
 """
 
@@ -38,7 +38,7 @@ class PrototypePollution(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not HAS_PLAYWRIGHT:
-            self.log.info("Playwright not installed — skipping prototype-pollution check")
+            self.log.info("Playwright not installed - skipping prototype-pollution check")
             return
         origins = []
         seen = set()

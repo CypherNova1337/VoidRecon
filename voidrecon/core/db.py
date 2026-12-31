@@ -3,7 +3,7 @@
 For recurring or large engagements a central database beats a pile of JSON files:
 it makes trend queries and cross-run diffs cheap. Each run appends its assets and
 findings to a shared SQLite DB (``<output_base>/voidrecon.db`` by default). This
-is additive and best-effort — a DB error never fails the run.
+is additive and best-effort - a DB error never fails the run.
 """
 
 from __future__ import annotations

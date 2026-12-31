@@ -74,7 +74,7 @@ class ApiDiscovery(Module):
             if resp is None or resp.status_code >= 400:
                 continue
             # A cross-domain redirect (e.g. an OAuth chain landing on
-            # accounts.google.com) means this response is NOT the target's — never
+            # accounts.google.com) means this response is NOT the target's - never
             # attribute a third party's discovery/spec doc to the engagement.
             final_url = str(getattr(resp, "url", url))
             if not ctx.is_target_url(final_url):
@@ -84,7 +84,7 @@ class ApiDiscovery(Module):
             low = body.lower()
 
             if path.endswith("security.txt"):
-                # A real security.txt is text with a Contact:/policy line — not the
+                # A real security.txt is text with a Contact:/policy line - not the
                 # SPA's HTML shell answering 200 for everything.
                 if "contact:" in low or "-----begin pgp" in low or "policy:" in low:
                     ctx.add_asset(AssetKind.ENDPOINT, url, source=self.name,
@@ -97,7 +97,7 @@ class ApiDiscovery(Module):
                 continue
 
             if path.endswith("openid-configuration"):
-                # An OIDC discovery document is PUBLIC BY DESIGN — never an "exposed
+                # An OIDC discovery document is PUBLIC BY DESIGN - never an "exposed
                 # spec". Its value is the OAuth intel it leaks (the IdP + endpoints),
                 # attributed to THIS in-scope host, not to the IdP it points at.
                 if "json" not in ctype:
@@ -115,7 +115,7 @@ class ApiDiscovery(Module):
                     f"OAuth/OIDC discovery document on {origin} (public)",
                     module=self.name, severity=Severity.INFO, confidence=Confidence.CONFIRMED,
                     asset=origin,
-                    description=("A standard, public OpenID Connect discovery document — not an "
+                    description=("A standard, public OpenID Connect discovery document - not an "
                                  "exposure. Useful recon: it names the identity provider and the "
                                  "authorize/token endpoints this host federates to."),
                     evidence={"url": url, "issuer": data.get("issuer"),
@@ -126,7 +126,7 @@ class ApiDiscovery(Module):
                 continue
 
             if path.endswith(".json") or "api-docs" in path:
-                # Must be actual JSON with spec markers — a 200 text/html here is
+                # Must be actual JSON with spec markers - a 200 text/html here is
                 # the app's catch-all route, NOT an exposed spec.
                 if "json" not in ctype:
                     continue
@@ -162,7 +162,7 @@ class ApiDiscovery(Module):
             found += 1
             ctx.add_finding(f"Exposed API specification: {url}", module=self.name,
                             severity=Severity.MEDIUM, confidence=Confidence.CONFIRMED, asset=origin,
-                            description="A machine-readable API spec is publicly reachable — it maps the "
+                            description="A machine-readable API spec is publicly reachable - it maps the "
                                         "full API surface for testing.",
                             evidence={"url": url, "content_type": ctype}, tags={"api", "swagger"})
 

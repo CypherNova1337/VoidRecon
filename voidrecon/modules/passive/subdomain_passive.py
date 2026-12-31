@@ -1,7 +1,7 @@
 """Aggregated passive subdomain enumeration.
 
 Cross-references a spread of free, keyless OSINT sources so no single source's
-blind spots or rate limits leave a gap — the more sources agree on a host, the
+blind spots or rate limits leave a gap - the more sources agree on a host, the
 higher our confidence. Optional API-key sources (SecurityTrails, VirusTotal) are
 folded in automatically when configured. If the ``subfinder`` binary is present,
 its output is merged too (hybrid model).
@@ -113,7 +113,7 @@ class PassiveSubdomains(Module):
         )
         names: set[str] = set()
         text = o.text or ""
-        # hackertarget returns 200 with an error/quota body — treat as rate-limited.
+        # hackertarget returns 200 with an error/quota body - treat as rate-limited.
         if o.ok and ("api count" in text.lower() or "error" in text.lower()):
             o = Outcome("rate_limited", o.http_status)
         elif o.ok:
@@ -228,7 +228,7 @@ class PassiveSubdomains(Module):
     # ---- hybrid: external tool -------------------------------------------
     async def _subfinder(self, ctx: RunContext, apex: str) -> set[str]:
         if not ctx.tools.has("subfinder"):
-            return set()   # not installed — not a source failure, so stay silent
+            return set()   # not installed - not a source failure, so stay silent
         result = await run_tool("subfinder", ["-silent", "-d", apex, "-oJ"], timeout=180)
         names: set[str] = set()
         if result.ok:

@@ -1,4 +1,4 @@
-"""The Analyst — per-host reasoning, multi-signal attack chains, finding-aware
+"""The Analyst - per-host reasoning, multi-signal attack chains, finding-aware
 scoring. These lock in the behaviour that makes the built-in AI 'smart': it must
 fuse a host's signals with the findings on it and surface chains that only exist
 when several signals co-occur."""
@@ -74,7 +74,7 @@ def test_sqli_chain_emits_runnable_command():
 
 def test_finding_only_host_is_still_reasoned():
     # a host named only by a finding (no discovery module recorded it) must still
-    # appear as a target — findings are evidence, not noise to drop
+    # appear as a target - findings are evidence, not noise to drop
     ctx = _ctx()
     ctx.store.add_finding(Finding("takeover: ghost.example.com -> S3", severity=Severity.HIGH,
                                   module="correlate", asset="ghost.example.com", tags={"takeover"}))

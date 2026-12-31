@@ -3,7 +3,7 @@
 Long recon runs are fire-and-forget; a webhook ping with the headline numbers and
 the top findings means you learn the moment something worth looking at turns up.
 The payload shape is detected from the URL (Discord vs Slack), and the message is
-plain text so it renders anywhere. Sending is best-effort — a failed notification
+plain text so it renders anywhere. Sending is best-effort - a failed notification
 never affects the run's result.
 """
 
@@ -58,7 +58,7 @@ async def send(ctx, summary: dict) -> bool:
     min_sev = str(ctx.config.get("notify.min_severity", "high"))
     threshold = _rank(min_sev)
     if threshold > 0 and not any(f.severity.rank >= threshold for f in ctx.store.findings()):
-        log.debug("no findings at/above %s — skipping notification", min_sev)
+        log.debug("no findings at/above %s - skipping notification", min_sev)
         return False
 
     text = build_summary(ctx, summary)

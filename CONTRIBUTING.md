@@ -24,7 +24,7 @@ keeps the tool lawful and quiet by default.
 
 ## Writing a module
 
-Drop a file anywhere under `voidrecon/modules/` — it is auto-discovered:
+Drop a file anywhere under `voidrecon/modules/` - it is auto-discovered:
 
 ```python
 from voidrecon.core.module import Module, Phase, register
@@ -47,7 +47,7 @@ class MySource(Module):
 
 Guidelines:
 
-- Emit results through `ctx.add_asset(...)` and `ctx.add_finding(...)` — they handle
+- Emit results through `ctx.add_asset(...)` and `ctx.add_finding(...)`, they handle
   scope tagging, de-duplication, and enrichment merging.
 - Use the shared `ctx.http` client so throttling and UA rotation apply.
 - If a mature external binary does the job better, detect it with
@@ -76,4 +76,4 @@ modules should degrade gracefully and don't need live-network tests.
 - By contributing you agree your work is licensed under the project's
   [MIT License](LICENSE).
 
-Questions or ideas? Open an issue. Happy hunting — responsibly.
+Questions or ideas? Open an issue. Happy hunting - responsibly.

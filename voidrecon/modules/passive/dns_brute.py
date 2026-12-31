@@ -1,14 +1,14 @@
-"""Active DNS enumeration — wordlist brute-force and permutations.
+"""Active DNS enumeration - wordlist brute-force and permutations.
 
 Passive sources only know the names that leaked somewhere. Brute-forcing fills
 the gaps: resolve ``<word>.<apex>`` for a curated wordlist, plus altdns-style
 mutations of the subdomains already found. Resolution goes through recursive
-resolvers (not the target), so it stays in the resolve tier — but it is
+resolvers (not the target), so it stays in the resolve tier - but it is
 higher-volume, so it is opt-in (and enabled automatically in aggressive mode).
 
 Wildcard DNS is handled correctly: for each apex we first resolve several random
 names; if they answer, the apex is a wildcard and we discard any candidate that
-merely resolves to the wildcard address set — otherwise brute-forcing a wildcard
+merely resolves to the wildcard address set - otherwise brute-forcing a wildcard
 domain yields thousands of phantom "hosts".
 """
 
@@ -49,12 +49,12 @@ class DnsBrute(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not _HAS_DNS:
-            self.log.warning("dnspython not installed — skipping brute force")
+            self.log.warning("dnspython not installed - skipping brute force")
             return
 
         words = self._load_wordlist(ctx)
         if not words:
-            self.log.info("empty wordlist — nothing to brute force")
+            self.log.info("empty wordlist - nothing to brute force")
             return
 
         aggressive = bool(ctx.config.get("opsec.aggressive"))
@@ -74,7 +74,7 @@ class DnsBrute(Module):
         for apex in ctx.scope.seeds:
             wildcard_ips = await self._detect_wildcard(resolver, apex)
             if wildcard_ips:
-                self.log.info("%s uses wildcard DNS (%s) — filtering phantom hits",
+                self.log.info("%s uses wildcard DNS (%s) - filtering phantom hits",
                               apex, ",".join(sorted(wildcard_ips)))
 
             candidates = wordlist_candidates(apex, words)

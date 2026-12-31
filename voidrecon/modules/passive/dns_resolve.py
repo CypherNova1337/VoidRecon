@@ -34,7 +34,7 @@ class DnsResolve(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not _HAS_DNS:
-            self.log.warning("dnspython not installed — skipping resolution (pip install dnspython)")
+            self.log.warning("dnspython not installed - skipping resolution (pip install dnspython)")
             return
         hosts = [
             a for a in ctx.store.assets()
@@ -84,5 +84,5 @@ class DnsResolve(Module):
         if cname:
             asset.attrs["cname"] = cname
         if not ips and cname:
-            # Resolves to a CNAME but no address — classic dangling-record signal.
+            # Resolves to a CNAME but no address - classic dangling-record signal.
             asset.tags.add("dangling-candidate")

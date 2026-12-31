@@ -1,4 +1,4 @@
-"""A single stalled module must never hang the whole run — the pipeline cuts it
+"""A single stalled module must never hang the whole run - the pipeline cuts it
 off at its wall-clock budget, records a timeout, and keeps going. This guards the
 'origin_ip sat for 3 days' class of bug."""
 

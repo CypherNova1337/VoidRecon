@@ -1,7 +1,7 @@
 """Reverse DNS (PTR) enrichment.
 
 PTR records turn discovered IPs back into names, and those names frequently reveal
-hostnames no forward source listed — internal naming schemes, co-located services,
+hostnames no forward source listed - internal naming schemes, co-located services,
 neighbouring assets. Any PTR that falls under a seed apex is promoted to an
 in-scope host; the rest are recorded as leads. Passive (resolver queries only).
 """
@@ -34,7 +34,7 @@ class ReverseDns(Module):
 
     async def run(self, ctx: RunContext) -> None:
         if not _HAS_DNS:
-            self.log.warning("dnspython not installed — skipping reverse DNS")
+            self.log.warning("dnspython not installed - skipping reverse DNS")
             return
         ips = ctx.store.assets(kind=AssetKind.IP)
         if not ips:

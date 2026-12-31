@@ -2,11 +2,11 @@
 
 Renders an engagement's results to three formats:
 
-* **JSON** — the complete, machine-readable datastore (for piping into other
+* **JSON** - the complete, machine-readable datastore (for piping into other
   tooling or diffing runs over time).
-* **Markdown** — a readable operator report: scope, headline findings, and the
+* **Markdown** - a readable operator report: scope, headline findings, and the
   prioritised target list.
-* **HTML** — a self-contained page (no external assets) for sharing.
+* **HTML** - a self-contained page (no external assets) for sharing.
 
 The prioritised target list is the payoff: assets sorted by the heuristic score,
 so the reader's eye lands on the most promising surface first.
@@ -45,7 +45,7 @@ class Reporter:
         formats = formats or ["json", "markdown", "html"]
         outdir = self.ctx.output_dir
         outdir.mkdir(parents=True, exist_ok=True)
-        # Per-category candidate lists (xss.txt, lfi.txt, …) — computed first so
+        # Per-category candidate lists (xss.txt, lfi.txt, …) - computed first so
         # the reports can reference them.
         self._write_candidates(outdir)
         written: dict[str, Path] = {}
@@ -65,7 +65,7 @@ class Reporter:
         )
 
     def _findings_by_module(self) -> list[tuple[str, int]]:
-        """(module, count) for every finding source, most-numerous first — so a
+        """(module, count) for every finding source, most-numerous first - so a
         big total reads as a story ('blob-mining: N, http-analysis: N') instead of
         one scary number."""
         from collections import Counter
@@ -111,7 +111,7 @@ class Reporter:
 
         A vulnerability class lives at an *injection point*, not at a specific
         value. ``/flows?id=1``, ``/flows?id=2`` … ``/flows?id=999`` are the same
-        SQLi/XSS test target — the ``id`` parameter on ``/flows`` — so they map to
+        SQLi/XSS test target - the ``id`` parameter on ``/flows`` - so they map to
         one key and become one line. A different parameter (``/flows?sort=name``)
         is a distinct injection point and stays separate. This is exactly how
         dalfox/sqlmap/nuclei treat them, so the candidate files pipe in clean.
@@ -225,7 +225,7 @@ class Reporter:
                                 if d["status"] in self._HEALTH_RANK else 99, d["source"]))
         return out
 
-    # Findings whose evidence URL is *meant* to be off-domain — the external leak
+    # Findings whose evidence URL is *meant* to be off-domain - the external leak
     # or resource IS the point. Everything else must point "where to test" at the
     # target's own surface, never at a host the crawler merely followed a redirect to.
     _OFFDOMAIN_OK = {"github", "leak-candidate", "takeover", "takeover-candidate",
@@ -248,7 +248,7 @@ class Reporter:
         offdomain_ok = bool(set(finding.tags) & self._OFFDOMAIN_OK)
         if not offdomain_ok:
             # Drop URLs that point at a host outside the engagement (a followed
-            # redirect); relative paths (no host) are kept — they're on the asset.
+            # redirect); relative paths (no host) are kept - they're on the asset.
             kept = []
             for u in urls:
                 host = net.host_from_url(u)
@@ -280,13 +280,13 @@ class Reporter:
         counts = self.store.counts()
         scope = self.ctx.scope.summary()
         lines: list[str] = []
-        lines.append(f"# VoidRecon Report — {', '.join(scope['seeds']) or 'target'}")
+        lines.append(f"# VoidRecon Report - {', '.join(scope['seeds']) or 'target'}")
         lines.append("")
         lines.append(f"*Generated {self.generated} · VoidRecon v{__version__} · maintained by VoidSec-Hub*")
         lines.append("")
         lines.append("## Scope")
-        lines.append(f"- **In scope:** {', '.join(scope['include']) or '—'}")
-        lines.append(f"- **Out of scope:** {', '.join(scope['exclude']) or '—'}")
+        lines.append(f"- **In scope:** {', '.join(scope['include']) or '-'}")
+        lines.append(f"- **Out of scope:** {', '.join(scope['exclude']) or '-'}")
         if scope.get("program_url"):
             lines.append(f"- **Program:** {scope['program_url']}")
         lines.append("")
@@ -309,7 +309,7 @@ class Reporter:
             lines.append("## Recon coverage")
             if problems:
                 lines.append(f"> ⚠️ {len(problems)} source(s) did not return data "
-                             "(rate-limited / blocked / timed out) — an empty section below may "
+                             "(rate-limited / blocked / timed out) - an empty section below may "
                              "mean the source failed, not that nothing exists. Add API keys or "
                              "re-run to fill the gaps.")
                 lines.append("")
@@ -317,7 +317,7 @@ class Reporter:
             lines.append("| --- | --- | --- |")
             for h in health:
                 label = self._HEALTH_LABEL.get(h["status"], h["status"])
-                cnt = h["count"] if h["count"] else "—"
+                cnt = h["count"] if h["count"] else "-"
                 lines.append(f"| {h['source']} | {label} | {cnt} |")
             lines.append("")
 
@@ -331,7 +331,7 @@ class Reporter:
                 lines.append("### Model-nominated priority targets")
                 for t in targets[:15]:
                     checks = ", ".join(t.get("suggested_checks", []) or [])
-                    lines.append(f"- **{t.get('asset','?')}** — {t.get('why','')}" + (f" _(checks: {checks})_" if checks else ""))
+                    lines.append(f"- **{t.get('asset','?')}** - {t.get('why','')}" + (f" _(checks: {checks})_" if checks else ""))
                 lines.append("")
 
         summary_txt = getattr(self.store, "advice_summary", "")
@@ -347,7 +347,7 @@ class Reporter:
         plan = getattr(self.store, "battle_plan", None) or {}
         plays = plan.get("plays") or []
         if plays:
-            lines.append("## Attack plan — highest-value plays")
+            lines.append("## Attack plan - highest-value plays")
             for i, p in enumerate(plays, 1):
                 lines.append(f"{i}. **{p['name']}** on `{p['asset']}` _(impact {p['impact']})_")
                 lines.append(f"   - {p['how']}")
@@ -358,7 +358,7 @@ class Reporter:
         if targets:
             lines.append("## Target dossiers")
             for t in targets:
-                lines.append(f"### {t['asset']} — score {t['score']:.0f}")
+                lines.append(f"### {t['asset']} - score {t['score']:.0f}")
                 lines.append(t["brief"])
                 if t.get("findings"):
                     fl = ", ".join(f"[{f['severity'].upper()}] {f['title']}" for f in t["findings"][:4])
@@ -371,7 +371,7 @@ class Reporter:
         if advice:
             lines.append("## Recommended next steps")
             for i, rec in enumerate(advice, 1):
-                lines.append(f"{i}. **{rec['action']}** — {rec['why']}")
+                lines.append(f"{i}. **{rec['action']}** - {rec['why']}")
                 if rec.get("targets"):
                     lines.append(f"   - Targets: {', '.join(str(t) for t in rec['targets'][:8])}")
                 if rec.get("command"):
@@ -383,7 +383,7 @@ class Reporter:
         if not findings:
             lines.append("_No findings recorded._")
         else:
-            # Cap the long tail so the operator report stays readable — the full,
+            # Cap the long tail so the operator report stays readable - the full,
             # unabridged set is always in voidrecon.json.
             caps = {"critical": 1000, "high": 1000, "medium": 200, "low": 100, "info": 50}
             by_sev: dict[str, list] = {}
@@ -397,7 +397,7 @@ class Reporter:
                 lines.append(f"### {sev.upper()} ({len(group)})")
                 for f in shown:
                     lines.append(f"- **{f.title}**"
-                                 + (f" — `{f.asset}`" if f.asset else "")
+                                 + (f" - `{f.asset}`" if f.asset else "")
                                  + f"  _{f.module}/{f.confidence.value}_")
                     ev_urls = self._evidence_urls(f)
                     if ev_urls:
@@ -411,7 +411,7 @@ class Reporter:
             lines.append("## Candidate lists (ready to feed your tools)")
             for cat, path in sorted(self._candidate_files.items()):
                 n = sum(1 for _ in path.open())
-                lines.append(f"- **{cat.upper()}** — {n} endpoint(s): `candidates/{path.name}`")
+                lines.append(f"- **{cat.upper()}** - {n} endpoint(s): `candidates/{path.name}`")
             lines.append("")
 
         lines.append("## Prioritised targets")
@@ -505,7 +505,7 @@ class Reporter:
             shown = group[:cap]
             more = len(group) - len(shown)
             cards_html = "".join(_finding_card(f) for f in shown)
-            note = (f'<p class="meta">… {more} more {sev} finding(s) omitted here — '
+            note = (f'<p class="meta">… {more} more {sev} finding(s) omitted here - '
                     f'see <code>voidrecon.json</code> for the full set.</p>' if more > 0 else "")
             is_open = " open" if sev in ("critical", "high") else ""
             findings_html += (
@@ -526,7 +526,7 @@ class Reporter:
         cand_html = ""
         if self._candidate_files:
             rows_c = "".join(
-                f"<li><b>{esc(cat.upper())}</b> — {sum(1 for _ in p.open())} endpoints "
+                f"<li><b>{esc(cat.upper())}</b> - {sum(1 for _ in p.open())} endpoints "
                 f"→ <code>candidates/{esc(p.name)}</code></li>"
                 for cat, p in sorted(self._candidate_files.items()))
             cand_html = f'<section><h2>Candidate lists</h2><ul class="cand">{rows_c}</ul></section>'
@@ -562,14 +562,14 @@ class Reporter:
             for h in health:
                 label = self._HEALTH_LABEL.get(h["status"], h["status"])
                 cls = "bad" if h["status"] in bad else ("warn" if h["status"] == "no_key" else "good")
-                cnt = h["count"] if h["count"] else "—"
+                cnt = h["count"] if h["count"] else "-"
                 rows += (f'<tr><td>{esc(h["source"])}</td>'
                          f'<td class="{cls}">{esc(label)}</td><td>{cnt}</td></tr>')
             warn = ""
             if problems:
                 warn = (f'<p class="cov-warn">⚠️ {len(problems)} source(s) did not return data '
                         "(rate-limited / blocked / timed out). An empty section may mean a source "
-                        "failed, not that nothing exists — add API keys or re-run to fill gaps.</p>")
+                        "failed, not that nothing exists - add API keys or re-run to fill gaps.</p>")
             coverage_html = (
                 '<section><h2>Recon coverage</h2>' + warn +
                 '<table><thead><tr><th>Source</th><th>Result</th><th>Count</th></tr></thead>'
@@ -608,7 +608,7 @@ class Reporter:
                     f'<span class="pill">score {t["score"]:.0f}</span>'
                     f'<p>{esc(t["brief"])}</p>{fl}{sg}</div>')
             plan_html = (
-                (f'<section><h2>Attack plan — highest-value plays</h2>{play_items}</section>'
+                (f'<section><h2>Attack plan - highest-value plays</h2>{play_items}</section>'
                  if play_items else "")
                 + (f'<section><h2>Target dossiers</h2>{dossier_items}</section>'
                    if dossier_items else "")
@@ -629,7 +629,7 @@ class Reporter:
         llm_html = ""
         if llm:
             targets = "".join(
-                f"<li><strong>{esc(t.get('asset','?'))}</strong> — {esc(t.get('why',''))}</li>"
+                f"<li><strong>{esc(t.get('asset','?'))}</strong> - {esc(t.get('why',''))}</li>"
                 for t in (llm.get("priority_targets") or [])[:15]
             )
             llm_html = (
@@ -641,7 +641,7 @@ class Reporter:
         return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VoidRecon — {esc(', '.join(scope['seeds']) or 'target')}</title>
+<title>VoidRecon - {esc(', '.join(scope['seeds']) or 'target')}</title>
 <style>
   :root {{ --bg:#0d1117; --panel:#161b22; --border:#30363d; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; }}
   * {{ box-sizing:border-box; }}
@@ -714,5 +714,5 @@ class Reporter:
     <tbody>{rows or '<tr><td colspan=6>No scored hosts.</td></tr>'}</tbody></table>
   </section>
 </main>
-<footer>VoidRecon — for authorized security testing only. Verify every lead; respect scope and the law.</footer>
+<footer>VoidRecon - for authorized security testing only. Verify every lead; respect scope and the law.</footer>
 </body></html>"""

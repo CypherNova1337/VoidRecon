@@ -3,7 +3,7 @@
 The scope engine is VoidRecon's conscience. Every asset the pipeline touches is
 checked against it, and any module that performs *active* interaction MUST gate
 on :meth:`Scope.allows_active`. Out-of-scope assets are still recorded (an
-attacker maps them — they are leads, e.g. acquisitions or third parties) but are
+attacker maps them - they are leads, e.g. acquisitions or third parties) but are
 tagged ``out_of_scope`` and never actively probed.
 
 Scope rules support:
@@ -147,7 +147,7 @@ class Scope:
         return self.classify(value) == ScopeState.IN_SCOPE
 
     def is_related(self, host: str) -> bool:
-        """A host under one of our seed apexes — a candidate even if not an
+        """A host under one of our seed apexes - a candidate even if not an
         explicit include rule. Used to surface newly discovered subdomains."""
         host = net.normalize_host(host)
         return any(net.is_subdomain_of(host, seed) for seed in self.seeds)

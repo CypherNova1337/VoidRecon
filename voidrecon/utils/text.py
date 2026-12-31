@@ -92,8 +92,8 @@ def find_secrets_classified(blob: str) -> list[tuple[str, str, bool]]:
 
     ``high_confidence`` is True only for structurally-unambiguous vendor tokens
     (AKIA…, AIza…, ghp_…, sk_live_…, a private-key block, a JWT). The generic
-    ``key = "value"`` match is *low* confidence even after entropy screening —
-    minified bundles are full of high-entropy strings that are not credentials —
+    ``key = "value"`` match is *low* confidence even after entropy screening - 
+    minified bundles are full of high-entropy strings that are not credentials - 
     so callers must not escalate it to HIGH or feed it into attack reasoning."""
     hits: list[tuple[str, str, bool]] = []
     for label, pattern, structural in SECRET_PATTERNS:

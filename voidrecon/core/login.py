@@ -3,7 +3,7 @@
 Drives a headless browser through a login form once, at the start of a run, and
 captures the resulting session cookies. Those cookies are injected into the HTTP
 client (and the browser modules), so the crawler, fuzzer, parameter discovery,
-and analysis all operate as an authenticated user — which is where the highest-
+and analysis all operate as an authenticated user - which is where the highest-
 impact bugs (IDOR, broken access control, privileged functionality) live.
 
 Because it just navigates and submits a form, it also handles many OAuth-backed
@@ -61,7 +61,7 @@ async def perform_login(config) -> dict:
     if not (url and user and password):
         return {}
     if not HAS_PLAYWRIGHT:
-        log.warning("auth.login configured but Playwright is not installed — skipping login")
+        log.warning("auth.login configured but Playwright is not installed - skipping login")
         return {}
 
     user_sel = ([cfg["username_selector"]] if cfg.get("username_selector") else []) + _USER_SELECTORS
@@ -94,7 +94,7 @@ async def perform_login(config) -> dict:
             log.warning("login completed but no cookies were set")
             return {}
         if not ok:
-            log.warning("login success_text not found — cookies captured anyway (%d)", len(cookies))
+            log.warning("login success_text not found - cookies captured anyway (%d)", len(cookies))
         log.info("authenticated login captured %d cookie(s)", len(cookies))
         return cookies
     except Exception as exc:  # noqa: BLE001

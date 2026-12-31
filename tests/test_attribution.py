@@ -1,5 +1,5 @@
 """Attribution / scope false-positive fixes: don't treat things that aren't the
-target's own surface as the target's — OS-gated CVEs, wildcard fan-out, platform
+target's own surface as the target's - OS-gated CVEs, wildcard fan-out, platform
 tenants, out-of-wildcard hosts, third-party repo secrets, unverified buckets."""
 
 from __future__ import annotations

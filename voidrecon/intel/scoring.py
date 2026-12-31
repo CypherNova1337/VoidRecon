@@ -1,12 +1,12 @@
-"""Heuristic asset scoring — the always-on "smart" layer.
+"""Heuristic asset scoring - the always-on "smart" layer.
 
 The score answers one question an attacker constantly asks: *which of these
 hundreds of assets should I look at first?* It rewards the things that
-disproportionately lead to real findings — forgotten/dev/staging hosts, admin
-and API surfaces, exposed infra, dangling records — and it works with zero
+disproportionately lead to real findings - forgotten/dev/staging hosts, admin
+and API surfaces, exposed infra, dangling records - and it works with zero
 network calls or API keys.
 
-Scores are additive signals capped into a 0–100 band, stored on
+Scores are additive signals capped into a 0-100 band, stored on
 ``asset.score`` and mirrored into ``asset.attrs['score_reasons']`` for
 explainability.
 """
@@ -105,7 +105,7 @@ def score_asset(asset: Asset) -> tuple[float, list[str]]:
         score -= 5
         reasons.append("wildcard_origin(-5)")
 
-    # Attribution shaping — things that are probably not the target's own surface
+    # Attribution shaping - things that are probably not the target's own surface
     # must not float to the top of the plan. -------------------------------------
     tags = asset.tags
     if "platform-tenant" in tags:
@@ -163,7 +163,7 @@ def score_store(store: DataStore) -> None:
     idx = _findings_by_asset(store)
     for asset in store.iter_assets():
         score, reasons = score_asset(asset)
-        # Fold in the findings actually landed on this asset — evidence outranks
+        # Fold in the findings actually landed on this asset - evidence outranks
         # name-based hunches.
         hits = idx.get(asset.value.lower(), [])
         if hits:

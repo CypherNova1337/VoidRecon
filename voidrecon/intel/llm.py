@@ -4,14 +4,14 @@ The intelligence layer works fully without any model. When a provider *is*
 configured, VoidRecon hands the model a compact, de-identified digest of the
 highest-scoring assets and asks it to reason like a red-team lead: cluster the
 surface, nominate the most promising attack paths, and flag anything the
-heuristics under-weighted. The output is advisory only — it never triggers
+heuristics under-weighted. The output is advisory only - it never triggers
 network actions on its own.
 
 Supported providers (selected via ``intel.llm_provider``):
 
-* ``openai`` / ``openai_compatible`` — Chat Completions API shape.
-* ``anthropic`` — Messages API shape.
-* ``ollama`` — local models via ``/api/chat``.
+* ``openai`` / ``openai_compatible`` - Chat Completions API shape.
+* ``anthropic`` - Messages API shape.
+* ``ollama`` - local models via ``/api/chat``.
 
 No vendor SDKs are required; everything goes over plain HTTP through the shared
 client, so keys stay in the environment and calls respect the run's timeouts.
@@ -32,7 +32,7 @@ _SYSTEM_PROMPT = (
     "You are a senior offensive-security analyst supporting an AUTHORIZED bug "
     "bounty engagement. You are given a digest of reconnaissance assets with "
     "heuristic priority scores, plus VoidRecon's own heuristic attack plan "
-    "(per-host chains it already reasoned out). Build on that plan — confirm, "
+    "(per-host chains it already reasoned out). Build on that plan - confirm, "
     "correct, sharpen, and add anything the heuristics under-weighted; do not "
     "merely restate it. Respond with strict JSON only, matching this schema:\n"
     "{\n"
@@ -57,10 +57,10 @@ class LLMClient:
         self.api_key = os.environ.get(key_env, "")
 
     def disabled_reason(self) -> str | None:
-        """Why the model layer isn't producing analysis — so an empty
+        """Why the model layer isn't producing analysis - so an empty
         ``llm_analysis`` is explained, not a silent mystery."""
         if not self.ctx.config.get("intel.llm_enabled", False):
-            return "not enabled — run with --ai to turn it on; the keyless Analyst ran instead"
+            return "not enabled - run with --ai to turn it on; the keyless Analyst ran instead"
         if self.provider in ("none", ""):
             return "no provider set (intel.llm_provider: openai | anthropic | ollama | openai_compatible)"
         if self.provider in ("openai", "anthropic", "openai_compatible") and not self.api_key:

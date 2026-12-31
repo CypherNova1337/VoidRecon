@@ -161,7 +161,7 @@ class _Handler(BaseHTTPRequestHandler):
             f"<td>{_esc(r['value'])}</td><td>{_esc(r['scope'])}</td></tr>"
             for r in assets
         ) or "<tr><td colspan=4>No assets.</td></tr>"
-        return (f"<p><a href='/'>&larr; all runs</a></p><h2>Findings — {_esc(run_id)}</h2>"
+        return (f"<p><a href='/'>&larr; all runs</a></p><h2>Findings - {_esc(run_id)}</h2>"
                 + self._sev_filter_bar(f"/run?id={_esc(run_id)}", sev)
                 + f"<table><thead><tr><th>Sev</th><th>Title</th><th>Module</th><th>Asset</th></tr></thead>"
                 f"<tbody>{f_rows}</tbody></table>"

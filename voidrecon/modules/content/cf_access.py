@@ -4,13 +4,13 @@ Cloudflare Access (Zero Trust) fronts internal apps with an identity gate. It is
 fingerprintable *without any credentials*: hitting a protected host redirects to
 ``https://<team>.cloudflareaccess.com/cdn-cgi/access/login/<host>`` and the login
 URL carries a ``kid`` (the signing-key id) and a base64 ``meta`` blob (the app
-descriptor — hostname, audience). None of that is secret; it is the public header
+descriptor - hostname, audience). None of that is secret; it is the public header
 of the auth flow.
 
 Grouping the discovered hosts by their Access ``kid``/team reveals the shape of
 the org's Zero-Trust deployment: which hosts share one Access application/policy,
 which team domain guards them, and where a stray host sits behind a different
-(possibly weaker or misconfigured) policy. That map is the lead — it tells you
+(possibly weaker or misconfigured) policy. That map is the lead - it tells you
 which gate to study and which hosts move together.
 
 Active and scope-gated: one GET per candidate host, redirects not followed.
@@ -35,7 +35,7 @@ _ACCESS_HINT = re.compile(r"/cdn-cgi/access/|cloudflareaccess\.com", re.I)
 
 
 def _b64url_json(segment: str) -> dict | None:
-    """Decode one base64url JWT/meta segment to JSON. No signature check — this is
+    """Decode one base64url JWT/meta segment to JSON. No signature check - this is
     public header data, decoded purely to read hostname/aud."""
     if not segment:
         return None
@@ -107,7 +107,7 @@ class CloudflareAccess(Module):
                 module=self.name, severity=Severity.INFO, confidence=Confidence.LIKELY,
                 asset=hosts_in[0],
                 description=(
-                    "These hosts are gated by the same Cloudflare Access signing key (kid) — they "
+                    "These hosts are gated by the same Cloudflare Access signing key (kid) - they "
                     "share one Access application/policy. Study the gate once and it applies to "
                     "all of them; a host that should be here but isn't (grouped under a different "
                     "kid) is worth a closer look for a weaker or misconfigured policy."
@@ -154,7 +154,7 @@ class CloudflareAccess(Module):
             if m:
                 info["team"] = m.group(1)
             # Pull kid / meta out of the login URL's query, wherever it sits
-            # (Location header or embedded in the body) — the base regex stops at
+            # (Location header or embedded in the body) - the base regex stops at
             # '?', so read the params straight from the blob.
             kid_m = re.search(r"[?&]kid=([^&\s\"'>]+)", blob)
             if kid_m:

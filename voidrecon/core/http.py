@@ -1,7 +1,7 @@
 """Shared async HTTP client with retries, throttling, and UA rotation.
 
-Every outbound request — whether to a passive OSINT API or (when active mode is
-on) to the target itself — flows through :class:`HttpClient`, so rate limiting,
+Every outbound request - whether to a passive OSINT API or (when active mode is
+on) to the target itself - flows through :class:`HttpClient`, so rate limiting,
 timeouts, and user-agent hygiene are applied uniformly.
 """
 
@@ -39,7 +39,7 @@ class Outcome:
 
     @property
     def failed(self) -> bool:
-        # A real failure to reach/read the source — distinct from an empty result.
+        # A real failure to reach/read the source - distinct from an empty result.
         return self.status in ("rate_limited", "forbidden", "server_error",
                                "http_error", "unreachable")
 
@@ -161,7 +161,7 @@ class HttpClient:
 
         Rate limits (HTTP 429) are honoured: we wait out ``Retry-After`` (or an
         exponential backoff) and retry a bounded number of times before giving up
-        — so a throttled source recovers within the run instead of silently
+        - so a throttled source recovers within the run instead of silently
         contributing nothing.
         """
         backoff = 2.0

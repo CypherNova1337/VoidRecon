@@ -1,6 +1,6 @@
 """Screenshotting and visual triage.
 
-A wall of screenshots is how an operator triages hundreds of hosts in minutes —
+A wall of screenshots is how an operator triages hundreds of hosts in minutes - 
 login portals, default install pages, error screens, and abandoned apps announce
 themselves visually far faster than by status code. This module renders each live
 in-scope web asset to a PNG and records the path on the asset so the HTML report
@@ -53,7 +53,7 @@ class Screenshot(Module):
             await self._with_gowitness(ctx, targets, outdir)
         else:
             self.log.info(
-                "no screenshot backend available — `pip install playwright` "
+                "no screenshot backend available - `pip install playwright` "
                 "or install the `gowitness` binary to enable visual triage"
             )
 

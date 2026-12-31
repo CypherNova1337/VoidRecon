@@ -1,8 +1,8 @@
-"""Live terminal progress — a real-time checklist of what the run is doing.
+"""Live terminal progress - a real-time checklist of what the run is doing.
 
 Renders an updating table of every planned module grouped by phase, each with a
 status glyph (pending / running / done / error / skipped), its elapsed time, and
-how many assets it added — plus a header line of live totals (assets, findings by
+how many assets it added - plus a header line of live totals (assets, findings by
 severity, elapsed). Falls back to a no-op when Rich isn't available or output
 isn't a TTY, so nothing breaks in pipes or CI.
 """
@@ -26,7 +26,7 @@ _GLYPH = {
     "running": ("▶", "yellow"),
     "done": ("✔", "green"),
     "error": ("✖", "red"),
-    "skipped": ("–", "grey50"),
+    "skipped": ("-", "grey50"),
 }
 
 

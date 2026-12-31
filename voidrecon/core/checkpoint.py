@@ -1,6 +1,6 @@
 """Run checkpointing for resumable engagements.
 
-Long recon runs get interrupted — a dropped connection, a Ctrl-C, a container
+Long recon runs get interrupted - a dropped connection, a Ctrl-C, a container
 recycle. After every module the pipeline snapshots the datastore and the set of
 completed modules to ``<run_dir>/checkpoint.json``. ``voidrecon run --resume
 <run_id>`` reloads that snapshot and continues from the next unfinished module,

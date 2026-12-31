@@ -28,7 +28,7 @@ DEFAULTS: dict[str, Any] = {
     },
     "opsec": {
         # Passive is always allowed. Active interaction is off unless explicitly
-        # enabled — this keeps VoidRecon quiet and lawful by default.
+        # enabled - this keeps VoidRecon quiet and lawful by default.
         "allow_active": False,
         # Aggressive mode: maximum-coverage recon. Enables active mode, every
         # opt-in module, and heavier throughput. Requires explicit confirmation.

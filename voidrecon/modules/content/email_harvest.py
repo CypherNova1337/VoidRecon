@@ -2,7 +2,7 @@
 
 Email addresses are both a phishing/pretext surface and an attribution signal
 (they confirm which hosts belong to the org). This module scrapes a handful of
-likely pages on each in-scope web origin — home, contact, about, team, careers —
+likely pages on each in-scope web origin - home, contact, about, team, careers - 
 and extracts addresses under the target's domains. Active and scope-gated.
 """
 

@@ -1,7 +1,7 @@
 """Historical diffing between runs.
 
 Re-running recon on a schedule is how attackers catch the moment a new asset
-appears — a fresh staging box, a just-published subdomain, a service that came
+appears - a fresh staging box, a just-published subdomain, a service that came
 online. This module compares two run outputs (the ``voidrecon.json`` files) and
 reports what changed: assets and findings that appeared or disappeared, and
 notable score movements. It reads saved output only; it performs no recon.

@@ -1,8 +1,8 @@
-"""The Advisor — turns findings into a prioritised, actionable plan.
+"""The Advisor - turns findings into a prioritised, actionable plan.
 
 Recon output is only useful if you know what to do with it. The Advisor reads the
 whole datastore the way a seasoned operator would and produces a ranked list of
-concrete next steps — what to look at, why it matters, which assets, and a
+concrete next steps - what to look at, why it matters, which assets, and a
 ready-to-run VoidRecon command. It is heuristic and always on (no key, no
 network); when the optional LLM layer is enabled its narrative augments this plan
 rather than replacing it.
@@ -13,13 +13,13 @@ from __future__ import annotations
 from voidrecon.core.models import AssetKind
 from voidrecon.intel.scoring import top_assets
 
-# (rank, tag-match, action, why, command-template)  — higher rank = more urgent.
+# (rank, tag-match, action, why, command-template) - higher rank = more urgent.
 _RULES = [
     (95, "takeover", "Verify subdomain takeovers",
      "Dangling records may be claimable for full subdomain control.",
      "voidrecon run {seed} --active --only dns_resolve,takeover_verify"),
     (92, "secret", "Review leaked secrets",
-     "Secret-like strings were found in JS/source — validate and report if live.",
+     "Secret-like strings were found in JS/source - validate and report if live.",
      None),
     (90, "exposure", "Investigate exposed sensitive paths/services",
      "Config/backup/admin/database exposures are often directly impactful.",
@@ -57,7 +57,7 @@ _RULES = [
 def _prune_command(command: str | None, done: set[str]) -> str | None:
     """Drop modules that already ran from an ``--only a,b,c`` command.
 
-    If every named module is already complete, the command is pointless — return
+    If every named module is already complete, the command is pointless - return
     None so the recommendation shows without a stale 're-run this' line."""
     if not command or "--only" not in command or not done:
         return command
@@ -109,11 +109,11 @@ def recommend(ctx, limit: int = 12) -> list[dict]:
         if not assets and tag not in tags_present:
             continue
         # Don't recommend chasing assets whose ownership is unverified (e.g. a
-        # name-squatted bucket) — every finding behind this tag is unverified.
+        # name-squatted bucket) - every finding behind this tag is unverified.
         if tag_all_unverified.get(tag):
             continue
         uniq = sorted({a for a in assets if a})[:8]
-        # A step backed only by tentative evidence must never lead the playbook —
+        # A step backed only by tentative evidence must never lead the playbook - 
         # demote it below every confirmed-signal step (and the review step).
         priority = rank - 60 if tag_conf.get(tag, 2) == 0 else rank
         recs.append({

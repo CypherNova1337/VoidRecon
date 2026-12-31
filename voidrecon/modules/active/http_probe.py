@@ -6,7 +6,7 @@ titles, server headers, redirects, and cheap technology hints feed directly into
 the scoring engine (an ``admin`` title or a ``401`` gate raises an asset's
 priority).
 
-This module is **active** — it contacts the target directly — so it runs only
+This module is **active** - it contacts the target directly - so it runs only
 when ``opsec.allow_active`` is enabled AND the specific host is positively in
 scope. Everything is throttled through the shared rate limiter.
 """
@@ -64,14 +64,14 @@ class HttpProbe(Module):
             self.log.info("no in-scope resolving hosts to probe")
             return
 
-        # Prefer the ProjectDiscovery httpx binary if present — faster and richer.
+        # Prefer the ProjectDiscovery httpx binary if present - faster and richer.
         # If it yields nothing (e.g. a different 'httpx' shadows it on PATH), fall
         # back to the native probe so the phase still produces results.
         if ctx.tools.has("httpx"):
             alive = await self._probe_with_httpx(ctx, targets)
             if alive > 0:
                 return
-            self.log.info("httpx binary produced no results — using native probe")
+            self.log.info("httpx binary produced no results - using native probe")
 
         await self._native_probe(ctx, targets)
 
@@ -116,7 +116,7 @@ class HttpProbe(Module):
                 ctx.add_finding(
                     f"Access-gated endpoint: {url} ({resp.status_code})",
                     module=self.name, severity=Severity.INFO, asset=asset.value,
-                    description="Authentication or authorization gate — a candidate for access-control testing.",
+                    description="Authentication or authorization gate - a candidate for access-control testing.",
                     tags={"auth-gate"},
                 )
             return  # first responding scheme wins

@@ -1,7 +1,7 @@
 """Reverse-IP hosting lookup.
 
 A single IP frequently hosts many sites. Asking "what else lives on this address?"
-turns a discovered IP into a list of co-hosted domains — sibling properties on
+turns a discovered IP into a list of co-hosted domains - sibling properties on
 shared hosting, or (on dedicated infrastructure) more of the same organisation.
 Uses HackerTarget's keyless reverse-IP dataset. Fully passive (third-party data).
 """

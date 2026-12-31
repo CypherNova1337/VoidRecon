@@ -81,7 +81,7 @@ def test_bucket_with_cname_provenance_is_upgraded():
 def test_cf_access_decodes_meta_and_groups(monkeypatch):
     from voidrecon.modules.content import cf_access
 
-    # a CF Access 'meta' blob is a base64url JWT-ish payload — no secret to decode
+    # a CF Access 'meta' blob is a base64url JWT-ish payload - no secret to decode
     payload = base64.urlsafe_b64encode(json.dumps({"aud": "APP-AUD-123"}).encode()).decode().rstrip("=")
     meta = f"eyJhbGciOiJub25lIn0.{payload}."
     location = (f"https://acmeteam.cloudflareaccess.com/cdn-cgi/access/login/"
